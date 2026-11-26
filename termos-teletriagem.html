@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <title>Termo de Ciência da Teletriagem e dos Riscos · Vetrixy</title>
+  <style>
+    :root{color-scheme:dark;--bg:#07050f;--card:#111028;--line:#263052;--text:#eef2ff;--muted:#b4bfd9;--accent:#53dcff}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+    main{max-width:900px;margin:0 auto;padding:32px 20px 64px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;margin:20px 0}
+    h1,h2{line-height:1.25}h1{font-size:clamp(1.7rem,4vw,2.4rem)}h2{font-size:1.25rem;color:var(--accent)}p,li{color:var(--muted)}.version{color:var(--accent);font-weight:700}
+    .intro{font-size:1.08rem;color:var(--text)}.base{font-size:.9rem;color:#97a6cb}.incisos{padding-left:24px}a{color:var(--accent)}
+  </style>
+</head>
+<body>
+<main>
+  <p><a href="index.html">← Voltar à Vetrixy</a></p>
+  <header class="card">
+    <p class="version" id="version"></p>
+    <h1 id="title">Termo de Ciência</h1>
+    <p class="intro" id="intro"></p>
+  </header>
+  <div id="clauses"></div>
+  <footer class="card"><p>Este termo não retira direitos do consumidor previstos em lei. Em caso de dúvida, fale com a equipe Vetrixy.</p></footer>
+</main>
+<script src="termo-teletriagem.js"></script>
+<script>
+(() => {
+  const term = window.VETRIXY_TERMO;
+  if (!term) return;
+  document.title = `${term.titulo} · Vetrixy`;
+  document.getElementById('version').textContent = `Versão ${term.versao}`;
+  document.getElementById('title').textContent = term.titulo;
+  document.getElementById('intro').textContent = term.intro;
+  const root = document.getElementById('clauses');
+  for (const clause of term.clausulas) {
+    const section = document.createElement('section'); section.className = 'card';
+    const heading = document.createElement('h2'); heading.textContent = `${clause.n}. ${clause.titulo}`; section.append(heading);
+    const list = document.createElement('ol'); list.className = 'incisos';
+    for (const item of clause.incisos) { const li = document.createElement('li'); li.textContent = item; list.append(li); }
+    section.append(list);
+    if (clause.base) { const base = document.createElement('p'); base.className = 'base'; base.textContent = `Base legal: ${clause.base}`; section.append(base); }
+    root.append(section);
+  }
+})();
+</script>
+</body>
+</html>
+

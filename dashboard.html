@@ -187,12 +187,14 @@ body{font-family:'Rajdhani',sans-serif;background:var(--darker);color:#fff;min-h
   <nav class="sb-nav">
     <button class="sb-item active" onclick="showPage('home',this)"><span class="ic">🏠</span>Dashboard</button>
     <button class="sb-item" onclick="showPage('pacientes',this)"><span class="ic">🐾</span>Pacientes</button>
+    <button class="sb-item" onclick="showPage('atendimentos',this)"><span class="ic">💳</span>Atendimentos pagos</button>
     <div style="padding:15px 17px 5px;color:rgba(155,77,255,.8);font-family:Orbitron,sans-serif;font-size:8px;letter-spacing:1.5px">DOCUMENTOS CLÍNICOS</div>
     <button class="sb-item" onclick="showPage('prontuarios',this)"><span class="ic">📋</span>Prontuários</button>
     <button class="sb-item" onclick="showPage('receitas',this)"><span class="ic">💊</span>Receituários</button>
     <button class="sb-item" onclick="showPage('requisicoes',this)"><span class="ic">🔬</span>Requisições</button>
     <button class="sb-item" onclick="showPage('ia',this)"><span class="ic">✦</span>Copiloto IA</button>
     <div class="sb-sep"></div>
+    <a class="sb-item" href="feed.html" style="text-decoration:none"><span class="ic">💬</span>Comunidade</a>
     <button class="sb-item" id="nav-admin" hidden onclick="showPage('admin',this)"><span class="ic">🛡️</span>Administração</button>
     <button class="sb-item" onclick="showPage('perfil',this)"><span class="ic">👤</span>Meu Perfil</button>
   </nav>
@@ -257,6 +259,22 @@ body{font-family:'Rajdhani',sans-serif;background:var(--darker);color:#fff;min-h
         <table class="tbl">
           <thead><tr><th>Pet</th><th>Espécie</th><th>Raça</th><th>Tutor</th><th>Contato</th><th></th></tr></thead>
           <tbody id="tbl-pacientes"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PAGAMENTOS E ATENDIMENTOS -->
+    <div class="page" id="pg-atendimentos">
+      <div class="sec-hdr">
+        <div><div class="sec-tag">// PAGAMENTO ANTECIPADO</div><div class="sec-title">Atendimentos pagos</div></div>
+        <button class="btn-new" onclick="loadAsaasRefunds()">↻ ATUALIZAR</button>
+      </div>
+      <div class="admin-note">Se o atendimento não foi realizado, marque aqui para solicitar o estorno integral à Asaas. A solicitação é enviada uma única vez; casos em confirmação ou conferência manual não podem ser reenviados por esta tela.</div>
+      <div id="asaas-refund-message" class="admin-note" hidden></div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Pago em</th><th>Tutor e pet</th><th>Agendamento</th><th>Motivo</th><th>Estorno</th><th>Ação</th></tr></thead>
+          <tbody id="tbl-asaas-refunds"><tr><td colspan="6"><div class="loading">Abra esta área para carregar.</div></td></tr></tbody>
         </table>
       </div>
     </div>
@@ -670,9 +688,10 @@ function showPage(name, btn) {
   document.querySelectorAll('.sb-item').forEach(b => b.classList.remove('active'));
   document.getElementById('pg-' + name).classList.add('active');
   if (btn) btn.classList.add('active');
-  const titles = {home:'DASHBOARD',pacientes:'PACIENTES',prontuarios:'PRONTUÁRIOS',receitas:'RECEITUÁRIOS',requisicoes:'REQUISIÇÕES',ia:'COPILOTO IA',admin:'ADMINISTRAÇÃO',perfil:'MEU PERFIL'};
+  const titles = {home:'DASHBOARD',pacientes:'PACIENTES',atendimentos:'ATENDIMENTOS PAGOS',prontuarios:'PRONTUÁRIOS',receitas:'RECEITUÁRIOS',requisicoes:'REQUISIÇÕES',ia:'COPILOTO IA',admin:'ADMINISTRAÇÃO',perfil:'MEU PERFIL'};
   document.getElementById('topbar-title').textContent = titles[name] || name.toUpperCase();
   if (name === 'admin' && vetData.is_admin) loadVeterinarios();
+  if (name === 'atendimentos') loadAsaasRefunds();
   if (name === 'ia' && typeof initAiCopilot === 'function') initAiCopilot();
   if (window.innerWidth <= 768) document.getElementById('sidebar').classList.remove('open');
 }
@@ -725,6 +744,84 @@ function addExamRow() {
   const row = document.createElement('div'); row.className = 'exam-row';
   row.innerHTML = '<div class="f"><label>Exame</label><select><option>Hemograma completo</option><option>Bioquímico sérico</option><option>Urinálise (EAS)</option><option>Ultrassonografia abdominal</option><option>Radiografia torácica</option><option>Citologia</option><option>Cultura e antibiograma</option><option>Outro (especificar)</option></select></div><div class="f"><label>Observação</label><input placeholder="Jejum..."></div><button class="btn-rm" onclick="this.closest(\'.exam-row\').remove()">✕</button>';
   list.appendChild(row);
+}
+
+function refundStatusLabel(status) {
+  const labels = {
+    not_requested: 'Sem estorno solicitado',
+    processing: 'Em confirmação',
+    requested: 'Solicitado à Asaas',
+    refunded: 'Estornado',
+    failed: 'Falhou — pode tentar novamente',
+    manual_review: 'Precisa de conferência manual'
+  };
+  return labels[status] || 'Status indisponível';
+}
+
+function setAsaasRefundMessage(message, isError) {
+  const box = document.getElementById('asaas-refund-message');
+  box.hidden = !message;
+  box.textContent = message || '';
+  box.style.borderColor = isError ? 'rgba(255,100,100,.45)' : 'rgba(0,207,255,.25)';
+}
+
+async function loadAsaasRefunds() {
+  const tbody = document.getElementById('tbl-asaas-refunds');
+  if (!tbody) return;
+  tbody.innerHTML = '<tr><td colspan="6"><div class="loading">CARREGANDO...</div></td></tr>';
+  setAsaasRefundMessage('', false);
+  const { data, error } = await sb.functions.invoke('asaas-refunds', { body: { action: 'list' } });
+  if (error || !Array.isArray(data?.items)) {
+    tbody.innerHTML = '<tr><td colspan="6"><div class="empty"><p>Não foi possível carregar os atendimentos pagos.</p></div></td></tr>';
+    setAsaasRefundMessage(data?.error || error?.message || 'Confira o acesso da sua conta e tente novamente.', true);
+    return;
+  }
+  if (!data.items.length) {
+    tbody.innerHTML = '<tr><td colspan="6"><div class="empty"><p>Nenhum atendimento pago e vinculado foi encontrado.</p></div></td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = data.items.map(row => {
+    const intake = Array.isArray(row.solicitacoes_atendimento)
+      ? (row.solicitacoes_atendimento[0] || {})
+      : (row.solicitacoes_atendimento || {});
+    const reference = /^[0-9a-f-]{36}$/i.test(row.external_reference || '') ? row.external_reference : '';
+    const serviceLabel = row.service_status === 'not_attended'
+      ? 'Não realizado'
+      : row.service_status === 'completed' ? 'Concluído' : 'Agendado';
+    const canRefund = !!reference && row.service_status !== 'completed' &&
+      (row.refund_status === 'not_requested' || row.refund_status === 'failed');
+    const action = canRefund
+      ? '<button class="btn-tbl warn" onclick="markAsaasNotAttended(&quot;' + reference + '&quot;)">' +
+        (row.refund_status === 'failed' ? 'TENTAR ESTORNO' : 'NÃO REALIZADO + ESTORNAR') + '</button>'
+      : '<span class="badge ' + (row.refund_status === 'refunded' ? 'bd-ok' : 'bd-pend') + '">' +
+        (row.refund_status === 'refunded' ? 'CONCLUÍDO' : 'SEM AÇÃO') + '</span>';
+    const appointment = [intake.data_preferida, intake.horario_preferido].filter(Boolean).join(' às ');
+    return '<tr>' +
+      '<td>' + safe(formatDate(row.paid_at)) + '</td>' +
+      '<td><strong>' + safe(intake.tutor_nome) + '</strong><br><small>' + safe(intake.tutor_telefone) + '</small><br>' +
+        safe(intake.pet_nome) + ' · ' + safe(intake.pet_especie) + '</td>' +
+      '<td>' + safe(appointment) + '<br><small>' + safe(intake.tipo_atendimento) + '</small></td>' +
+      '<td>' + safe((intake.motivo || '').slice(0, 140)) + '</td>' +
+      '<td>' + safe(serviceLabel) + '<br><small>' + safe(refundStatusLabel(row.refund_status)) + '</small></td>' +
+      '<td>' + action + '</td>' +
+    '</tr>';
+  }).join('');
+}
+
+async function markAsaasNotAttended(reference) {
+  const confirmed = window.confirm('Confirma que este atendimento não foi realizado? A Vetrixy enviará à Asaas uma solicitação de estorno integral de R$ 49,90.');
+  if (!confirmed) return;
+  setAsaasRefundMessage('Registrando o atendimento e solicitando o estorno…', false);
+  const { data, error } = await sb.functions.invoke('asaas-refunds', {
+    body: { action: 'mark_not_attended', reference }
+  });
+  if (error) {
+    setAsaasRefundMessage(data?.error || 'Não foi possível solicitar o estorno. Atualize a lista antes de tentar novamente.', true);
+  } else {
+    setAsaasRefundMessage(data?.message || data?.error || 'Solicitação recebida. O status será atualizado pela Asaas.', !!data?.error);
+  }
+  await loadAsaasRefunds();
 }
 
 function setRxLang(l, btn) { rxLang = l; document.querySelectorAll('#modal-nova-receita .lang-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
@@ -1366,3 +1463,4 @@ function reimprimirRequisicao(id) {
 </script>
 </body>
 </html>
+
