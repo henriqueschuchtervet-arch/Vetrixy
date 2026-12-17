@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vetrixy Nexus | Atestados veterinários</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090b17;color:#eef2ff;font:15px system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:24px 16px}a{color:#76ddff}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-weight:800;letter-spacing:.12em;color:#85dfff}h1{font-size:clamp(26px,5vw,42px);margin:16px 0 6px}h2{font-size:19px;margin:0 0 12px}p{line-height:1.5}.muted,small{color:#b4bdd4}.card{background:#121628;border:1px solid #303857;border-radius:15px;padding:20px;margin:16px 0}.notice{border-left:4px solid #54ceef;background:#172235;padding:14px;border-radius:8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}label{display:block;font-weight:600;font-size:13px}input,select,textarea{display:block;width:100%;margin-top:5px;background:#0b1020;border:1px solid #414b69;color:white;border-radius:8px;padding:10px;font:inherit}textarea{min-height:80px}button{border:0;border-radius:9px;padding:11px 16px;font:600 14px system-ui;cursor:pointer;background:linear-gradient(110deg,#22bce5,#8153e8);color:#fff}button:disabled{opacity:.5;cursor:wait}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.secondary{background:#29334c}.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-weight:400}.check input{width:auto;margin:3px 0}.status{white-space:pre-wrap;overflow-wrap:anywhere}#paper{display:none}.record{border-top:1px solid #36405a;padding:12px 0}.record button{margin:4px}.hide{display:none!important}
+@media print{@page{size:A4;margin:14mm}body{background:white;color:#111;font:11pt Georgia,serif}main{display:none!important}#paper{display:block}#paper h1{font: bold 19pt Georgia,serif}#paper h2{font:bold 12pt Georgia,serif;margin:12px 0 5px}#paper p{margin:4px 0;line-height:1.35}#paper table{border-collapse:collapse;width:100%;font-size:10pt}#paper td,#paper th{border:1px solid #999;padding:5px;text-align:left;overflow-wrap:anywhere}#paper section{break-inside:avoid}#paper .sig{margin-top:26px;border-top:1px solid #444;padding-top:5px;width:65%}}
+</style></head><body><main>
+<header><span class="brand">VETRIXY · NEXUS</span><a href="dashboard.html">← Voltar ao painel</a></header>
+<h1>Atestado veterinário</h1><p class="muted">Emissão clínica personalizada · Português e inglês</p>
+<div id="access" class="notice">Verificando acesso profissional…</div>
+<div id="app" class="hide">
+<div class="notice">O atestado é emitido sob responsabilidade do veterinário após exame. Para o Canadá, o CVI é expedido pelo MAPA/Vigiagro e pode exigir chancela física. Use o formulário oficial indicado no e-CVI quando exigido. <a href="https://www.gov.br/pt-br/servicos/solicitar-certificado-veterinario-internacional-para-viajar-com-seu-cao-ou-gato-para-o-canada" target="_blank" rel="noopener">Serviço oficial Canadá ↗</a></div>
+<form id="form">
+<section class="card"><h2>1 · Médico-veterinário</h2><div class="grid" id="vetFields"></div></section>
+<section class="card"><h2>2 · Responsável pelo animal</h2><div class="grid" id="ownerFields"></div></section>
+<section class="card"><h2>3 · Animal</h2><div class="grid" id="animalFields"></div></section>
+<section class="card"><h2>4 · Viagem e exame</h2><div class="grid" id="examFields"></div>
+<label class="check"><input type="checkbox" id="examConfirmed" name="examConfirmed" required>Realizei o exame clínico informado e sou responsável pelas declarações abaixo.</label>
+<label>Conclusão clínica em português<textarea name="conclusion" required placeholder="Descreva os achados e a conclusão sobre transporte, conforme o exame."></textarea></label>
+<label>Clinical conclusion in English<textarea name="conclusionEn" required placeholder="Enter the equivalent clinical conclusion in English."></textarea></label>
+</section>
+<section class="card"><h2>5 · Vacinação e tratamentos</h2><p class="muted">Registre apenas informações comprovadas. Campos sem informação ficam indicados como não informados.</p>
+<div class="grid" id="rabiesFields"></div>
+<div id="treatments"></div><button type="button" class="secondary" id="addTreatment">+ Tratamento</button>
+</section>
+<section class="card"><h2>6 · Revisão e emissão</h2>
+<label class="check"><input type="checkbox" id="review" name="review" required>Revisei os dados, a tradução e os requisitos do destino. Autorizo o registro deste atestado na minha conta.</label>
+<div class="actions"><button type="submit">Registrar e gerar PDF</button><button type="button" class="secondary" id="preview">Visualizar / imprimir sem registrar</button></div>
+<p class="muted">Na impressão, escolha “Salvar como PDF”. Assine o PDF com assinatura eletrônica adequada à finalidade. O arquivo gerado ainda não contém assinatura digital.</p>
+</section></form>
+<section class="card"><h2>Atestados registrados</h2><div id="records"></div></section>
+<section class="card"><h2>Serviços oficiais</h2><p><a href="https://www.gov.br/pt-br/servicos/habilitar-se-para-emissao-da-guia-de-transito-animal" target="_blank" rel="noopener">GTA · Habilitação e emissão pelo serviço competente ↗</a></p><p><a href="https://www.gov.br/anvisa/pt-br/assuntos/medicamentos/controlados/sncr" target="_blank" rel="noopener">SNCR · Receituário de controle especial ↗</a></p><p><a href="https://validar.iti.gov.br/" target="_blank" rel="noopener">VALIDAR · Conferir assinatura eletrônica ↗</a></p></section><section class="card"><h2>Fontes e serviços</h2><p><a href="https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/animais-estimacao/1-_atestado_de_saude_geral_word_nov_19-editavel.pdf" target="_blank" rel="noopener">Modelo geral MAPA · AS-1 ↗</a></p><p><a href="https://inspection.canada.ca/en/importing-food-plants-animals/pets" target="_blank" rel="noopener">CFIA · Requisitos de entrada no Canadá ↗</a></p><p><a href="https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/animais-estimacao/sair-do-brasil" target="_blank" rel="noopener">MAPA · Requisitos por destino e habilitação ↗</a></p><p><a href="https://www.gov.br/pt-br/servicos/assinatura-eletronica" target="_blank" rel="noopener">Assinatura eletrônica Gov.br ↗</a></p></section>
+</div><p id="status" class="status" role="status" aria-live="polite"></p></main>
+<article id="paper"></article><script src="supabase.js"></script><script src="central-atestados.js"></script></body></html>
