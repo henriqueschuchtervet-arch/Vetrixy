@@ -162,10 +162,11 @@ if (typeof document !== 'undefined') (function () {
       const {data:{user:u},error} = await sb.auth.getUser();
       if (error || !u) { $('access').textContent = 'Entre no painel profissional para acessar a central.'; return; }
       user = u;
-      const result = await sb.from('veterinarios').select('nome,crmv,aprovado').eq('user_id',u.id).maybeSingle();
+      const result = await sb.from('veterinarios').select('nome,crmv,aprovado,tel,end,email').eq('user_id',u.id).maybeSingle();
       if (result.error || !result.data?.aprovado) { $('access').textContent = 'Acesso restrito a veterinários aprovados.'; return; }
       vet = result.data; $('vetName').value = vet.nome || ''; $('registration').value = vet.crmv || '';
-      $('vetEmail').value = u.email || '';
+      $('vetEmail').value = vet.email || u.email || '';
+      $('vetPhone').value = vet.tel || ''; $('vetAddress').value = vet.end || '';
       $('access').classList.add('hide'); $('app').classList.remove('hide');
       await loadRecords();
     } catch (_) { $('access').textContent = 'Não foi possível verificar o acesso profissional. Volte ao painel e tente novamente.'; }
