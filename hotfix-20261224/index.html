@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Teletriagem veterinária online por R$ 49,90 para cães, gatos, aves, coelhos e outros pets. Saiba como funciona e acompanhe sua solicitação pelo site.">
+<meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="theme-color" content="#07050f">
+<link rel="icon" type="image/png" href="assets/vetrixy-logo.png">
+<link rel="canonical" href="https://vetrixy.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Vetrixy">
+<meta property="og:title" content="Veterinário online para cães, gatos e exóticos | Vetrixy">
+<meta property="og:description" content="Teletriagem veterinária online por R$ 49,90 para cães, gatos, aves, coelhos e outros pets. Saiba como funciona e acompanhe sua solicitação pelo site.">
+<meta property="og:url" content="https://vetrixy.com.br/">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://vetrixy.com.br/#vetrixy",
+      "name": "Vetrixy",
+      "url": "https://vetrixy.com.br/",
+      "logo": "https://vetrixy.com.br/assets/vetrixy-logo.png",
+      "sameAs": [
+        "https://www.instagram.com/vetrixyyy/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://vetrixy.com.br/#site",
+      "name": "Vetrixy",
+      "url": "https://vetrixy.com.br/",
+      "inLanguage": "pt-BR",
+      "publisher": {
+        "@id": "https://vetrixy.com.br/#vetrixy"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://vetrixy.com.br/#teletriagem",
+      "name": "Teletriagem veterinária online",
+      "serviceType": "Teletriagem veterinária",
+      "areaServed": "BR",
+      "provider": {
+        "@id": "https://vetrixy.com.br/#vetrixy"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "49.90",
+        "priceCurrency": "BRL",
+        "url": "https://vetrixy.com.br/"
+      }
+    }
+  ]
+}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17835583098"></script>
+<script src="supabase.js"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'AW-17835583098');
+</script>
+<title>Veterinário online para cães, gatos e exóticos | Vetrixy</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & VARS ── */
+:root{
+  --c:#00cfff;--p:#9b4dff;--pk:#d44dff;
+  --darker:#020108;--dark:#07050f;--mid:#0d0b1a;--card:#111028;
+  --border:rgba(0,207,255,0.18);
+  --gc:0 0 25px rgba(0,207,255,.5),0 0 60px rgba(0,207,255,.15);
+  --gp:0 0 25px rgba(155,77,255,.5);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Rajdhani',sans-serif;background:var(--darker);color:#fff;overflow-x:hidden;min-height:100vh}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:repeating-linear-gradient(to bottom,transparent 0,transparent 3px,rgba(0,0,0,.05) 3px,rgba(0,0,0,.05) 4px)}
+
+/* ── PAGES ── */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;
+display:flex;align-items:center;justify-content:space-between;
+padding:12px 5%;background:rgba(2,1,8,.92);backdrop-filter:blur(18px);
+border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.nav-logo img{height:34px;filter:drop-shadow(0 0 8px var(--c))}
+.nav-brand{font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.1rem;
+letter-spacing:3px;background:linear-gradient(90deg,var(--c),var(--p));
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-right{display:flex;align-items:center;gap:14px}
+.nav-link{color:#99aacc;font-size:.85rem;font-weight:600;text-decoration:none;
+letter-spacing:1px;transition:color .2s;cursor:pointer;background:none;border:none}
+.nav-link:hover{color:var(--c)}
+.btn-nav{background:linear-gradient(135deg,var(--c),var(--p));color:#000;
+padding:9px 20px;border-radius:4px;font-family:'Orbitron',sans-serif;font-weight:900;
+font-size:.72rem;letter-spacing:2px;cursor:pointer;border:none;transition:all .25s;
+box-shadow:0 0 20px rgba(0,207,255,.2)}
+.btn-nav:hover{transform:translateY(-2px);box-shadow:0 0 35px rgba(0,207,255,.4)}
+
+/* ── WA FLOAT ── */
+#wa-float{
+position:fixed;bottom:100px;right:28px;z-index:500;
+width:58px;height:58px;border-radius:50%;
+background:linear-gradient(135deg,#25d366,#128c7e);
+display:flex;align-items:center;justify-content:center;
+box-shadow:0 0 25px rgba(37,211,102,.5);
+cursor:pointer;transition:transform .2s;text-decoration:none;font-size:1.6rem;
+animation:wapulse 3s ease-in-out infinite;
+}
+#wa-float:hover{transform:scale(1.1)}
+@keyframes wapulse{0%,100%{box-shadow:0 0 25px rgba(37,211,102,.5)}50%{box-shadow:0 0 40px rgba(37,211,102,.8)}}
+#wa-tooltip{
+position:fixed;bottom:106px;right:94px;z-index:500;
+background:#111028;border:1px solid rgba(37,211,102,.3);
+color:#fff;padding:8px 14px;border-radius:6px;font-size:.82rem;font-weight:600;
+white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s;
+}
+#wa-float:hover ~ #wa-tooltip{opacity:1}
+
+/* ── CHAT BOT ── */
+#chat-btn{
+position:fixed;bottom:28px;right:28px;z-index:500;
+width:58px;height:58px;border-radius:50%;cursor:pointer;
+background:linear-gradient(135deg,rgba(0,207,255,.15),rgba(155,77,255,.15));
+border:1.5px solid rgba(0,207,255,.4);
+display:flex;align-items:center;justify-content:center;
+box-shadow:0 0 30px rgba(0,207,255,.35);
+animation:chatpulse 3s ease-in-out infinite;transition:transform .2s;
+}
+#chat-btn:hover{transform:scale(1.08)}
+#chat-btn img{width:36px;height:36px;object-fit:contain;filter:drop-shadow(0 0 6px #00cfff)}
+.chat-notif{position:absolute;top:-2px;right:-2px;width:17px;height:17px;border-radius:50%;
+background:linear-gradient(135deg,#ff4fcb,#9b4dff);color:#fff;font-size:.55rem;
+font-weight:700;display:flex;align-items:center;justify-content:center;
+box-shadow:0 0 8px rgba(255,79,203,.6)}
+@keyframes chatpulse{0%,100%{box-shadow:0 0 30px rgba(0,207,255,.35)}50%{box-shadow:0 0 45px rgba(0,207,255,.55)}}
+
+#chat-box{
+position:fixed;bottom:100px;right:28px;z-index:500;
+width:min(370px,92vw);height:500px;
+background:#06040f;border:1px solid rgba(0,207,255,.2);border-radius:12px;
+display:none;flex-direction:column;overflow:hidden;
+box-shadow:0 0 60px rgba(0,207,255,.12),0 20px 60px rgba(0,0,0,.6);
+}
+#chat-box.open{display:flex;animation:chatopen .25s ease}
+@keyframes chatopen{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#chat-header{padding:14px 16px;background:rgba(0,207,255,.06);
+border-bottom:1px solid rgba(0,207,255,.12);
+display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+#chat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;
+scrollbar-width:thin;scrollbar-color:rgba(0,207,255,.2) transparent}
+.msg{max-width:88%;padding:10px 13px;border-radius:8px;font-size:.88rem;line-height:1.5;animation:msgin .2s ease}
+@keyframes msgin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg-bot{align-self:flex-start;background:rgba(0,207,255,.08);border:1px solid rgba(0,207,255,.15);
+color:#dde0ff;border-radius:2px 10px 10px 10px}
+.msg-user{align-self:flex-end;background:linear-gradient(135deg,rgba(0,207,255,.18),rgba(155,77,255,.18));
+border:1px solid rgba(155,77,255,.25);color:#fff;border-radius:10px 2px 10px 10px}
+.msg-typing{align-self:flex-start;color:rgba(221,224,255,.45);font-style:italic;
+padding:10px 14px;font-size:.82rem}
+#chat-input-area{padding:10px 12px;border-top:1px solid rgba(0,207,255,.12);
+display:flex;gap:8px;align-items:center;flex-shrink:0;background:rgba(0,0,0,.3)}
+#chat-input{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(0,207,255,.18);
+border-radius:6px;padding:10px 13px;color:#fff;font-family:'Rajdhani',sans-serif;
+font-size:.9rem;outline:none;transition:border-color .2s}
+#chat-input:focus{border-color:rgba(0,207,255,.5)}
+#chat-input::placeholder{color:rgba(221,224,255,.3)}
+#chat-input-area button{background:linear-gradient(135deg,var(--c),var(--p));
+border:none;border-radius:6px;width:38px;height:38px;
+display:flex;align-items:center;justify-content:center;cursor:pointer;color:#000;flex-shrink:0}
+
+.pdot{width:7px;height:7px;border-radius:50%;background:var(--c);
+box-shadow:var(--gc);animation:blink 1.3s ease-in-out infinite;display:inline-block}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+
+/* ── HOME PAGE ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;
+justify-content:center;text-align:center;padding:120px 5% 80px;position:relative;overflow:hidden;
+background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(0,207,255,.07) 0%,transparent 70%),
+radial-gradient(ellipse 60% 50% at 80% 70%,rgba(155,77,255,.08) 0%,transparent 60%),var(--darker)}
+.hero-grid{position:absolute;inset:0;z-index:0;
+background-image:linear-gradient(rgba(0,207,255,.03) 1px,transparent 1px),
+linear-gradient(90deg,rgba(0,207,255,.03) 1px,transparent 1px);
+background-size:64px 64px;
+mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 20%,transparent 100%)}
+.orb1{position:fixed;width:700px;height:700px;border-radius:50%;pointer-events:none;
+background:radial-gradient(circle,rgba(0,207,255,.07) 0%,transparent 65%);
+top:-200px;left:-200px;animation:d1 14s ease-in-out infinite;z-index:0}
+.orb2{position:fixed;width:600px;height:600px;border-radius:50%;pointer-events:none;
+background:radial-gradient(circle,rgba(155,77,255,.08) 0%,transparent 65%);
+bottom:-150px;right:-150px;animation:d2 18s ease-in-out infinite;z-index:0}
+@keyframes d1{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,20px)}}
+@keyframes d2{0%,100%{transform:translate(0,0)}50%{transform:translate(-20px,-30px)}}
+.hero-content{position:relative;z-index:2}
+.hero-logo{width:min(260px,55vw);margin:0 auto 28px;
+filter:drop-shadow(0 0 40px rgba(0,207,255,.4)) drop-shadow(0 0 80px rgba(155,77,255,.25));
+animation:logofloat 5s ease-in-out infinite}
+@keyframes logofloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.status-pill{display:inline-flex;align-items:center;gap:8px;
+border:1px solid rgba(0,207,255,.25);background:rgba(0,207,255,.06);
+color:var(--c);font-size:.72rem;font-weight:700;
+padding:6px 18px;border-radius:2px;margin-bottom:24px;letter-spacing:3px;text-transform:uppercase}
+.hero h1{font-family:'Orbitron',sans-serif;font-weight:900;
+font-size:clamp(1.9rem,5.5vw,4.2rem);line-height:1.06;letter-spacing:-1px;color:#fff;margin-bottom:18px}
+.gc{background:linear-gradient(90deg,var(--c),var(--p));
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.gp{background:linear-gradient(90deg,var(--p),var(--pk));
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:1.1rem;color:#99aacc;max-width:520px;margin:0 auto 36px;line-height:1.65;font-weight:500}
+.price-card{display:inline-block;padding:26px 48px;border:1px solid var(--border);
+background:rgba(0,207,255,.04);border-radius:8px;position:relative;margin-bottom:32px}
+.pc-corner{position:absolute;width:16px;height:16px}
+.pc-corner.tl{top:-1px;left:-1px;border-top:2px solid var(--c);border-left:2px solid var(--c)}
+.pc-corner.br{bottom:-1px;right:-1px;border-bottom:2px solid var(--c);border-right:2px solid var(--c)}
+.pc-label{font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:#6677aa;margin-bottom:6px;font-family:'Orbitron',sans-serif}
+.pc-price{font-family:'Orbitron',sans-serif;font-weight:900;font-size:3rem;
+color:var(--c);text-shadow:var(--gc);line-height:1;display:flex;align-items:flex-start;justify-content:center;gap:4px}
+.pc-price sup{font-size:1.2rem;margin-top:8px}
+.pc-price .cents{font-size:1.6rem;margin-top:6px}
+.pc-sub{font-size:.76rem;color:#556080;letter-spacing:1px;margin-top:8px}
+.pc-timer{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:12px;
+font-family:'Orbitron',sans-serif;font-size:.68rem;color:var(--p);letter-spacing:2px}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(135deg,var(--c),var(--p));color:#000;
+padding:15px 38px;border-radius:4px;font-family:'Orbitron',sans-serif;font-weight:900;
+font-size:.8rem;letter-spacing:2px;cursor:pointer;border:none;transition:all .25s;display:inline-block;
+box-shadow:0 0 30px rgba(0,207,255,.3)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 0 50px rgba(0,207,255,.5)}
+.btn-ghost{background:transparent;color:#fff;padding:15px 38px;border-radius:4px;
+font-family:'Orbitron',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:2px;
+cursor:pointer;border:1.5px solid rgba(255,255,255,.18);transition:all .25s;display:inline-block;text-decoration:none}
+.btn-ghost:hover{border-color:var(--p);color:var(--p)}
+.urgent-direct{border-color:rgba(255,79,203,.5);color:#fff;background:rgba(155,77,255,.12)}
+.urgent-direct:hover{border-color:var(--pk);color:#fff;background:rgba(155,77,255,.22)}
+.urgent-shortcut{margin:0 0 22px;padding:18px;border:1px solid rgba(255,79,203,.32);border-radius:8px;background:linear-gradient(135deg,rgba(155,77,255,.12),rgba(0,207,255,.06));text-align:center}
+.urgent-shortcut strong{display:block;font-family:'Orbitron',sans-serif;font-size:.78rem;letter-spacing:1px;margin-bottom:6px}
+.urgent-shortcut p{color:#aeb8d8;font-size:.86rem;line-height:1.45;margin-bottom:12px}
+.urgent-shortcut small{display:block;color:#8390b5;font-size:.72rem;line-height:1.4;margin-top:10px}
+
+/* SECTIONS COMMON */
+.sec{padding:86px 5%;position:relative}
+.sec-dark{background:var(--dark)}
+.sec-mid{background:var(--mid)}
+.sec-tag{font-family:'Orbitron',sans-serif;font-size:.63rem;letter-spacing:4px;text-transform:uppercase;color:var(--c);margin-bottom:12px}
+.sec-title{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(1.5rem,3vw,2.5rem);color:#fff;line-height:1.1}
+
+/* HOW */
+.how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px;margin-top:48px;max-width:940px;margin-left:auto;margin-right:auto}
+.how-card{padding:32px 24px;border:1px solid var(--border);background:var(--card);border-radius:8px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.how-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--c),var(--p));transform:scaleX(0);transition:transform .35s;transform-origin:left}
+.how-card:hover{transform:translateY(-5px);border-color:rgba(0,207,255,.4)}
+.how-card:hover::before{transform:scaleX(1)}
+.how-num{font-family:'Orbitron',sans-serif;font-weight:900;font-size:2.6rem;line-height:1;background:linear-gradient(135deg,var(--c),var(--p));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.how-card h3{font-family:'Orbitron',sans-serif;font-size:.84rem;color:#fff;margin:12px 0 8px;letter-spacing:1px}
+.how-card p{font-size:.92rem;color:#99aacc;line-height:1.6;font-weight:500}
+
+/* FEATURES */
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;max-width:1060px;margin:0 auto}
+.feat-list{margin-top:32px;display:flex;flex-direction:column;gap:16px}
+.feat-row{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border:1px solid var(--border);background:var(--card);border-radius:6px;transition:border-color .3s,transform .3s}
+.feat-row:hover{border-color:rgba(155,77,255,.5);transform:translateX(4px)}
+.feat-icon{font-size:1.4rem;flex-shrink:0;margin-top:2px}
+.feat-row h4{font-family:'Orbitron',sans-serif;font-size:.76rem;color:#fff;letter-spacing:1px;margin-bottom:4px}
+.feat-row p{font-size:.88rem;color:#99aacc;font-weight:500;line-height:1.5}
+.feat-visual{display:flex;align-items:center;justify-content:center;min-height:380px}
+.v-orb{width:280px;height:280px;border-radius:50%;
+background:radial-gradient(circle,rgba(0,207,255,.12) 0%,rgba(155,77,255,.08) 50%,transparent 72%);
+border:1px solid rgba(0,207,255,.18);display:flex;align-items:center;justify-content:center;
+position:relative;animation:vfloat 5s ease-in-out infinite}
+@keyframes vfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.v-orb::before{content:'';position:absolute;inset:-28px;border-radius:50%;border:1px solid rgba(0,207,255,.07);animation:vspin 14s linear infinite}
+.v-orb::after{content:'';position:absolute;inset:-58px;border-radius:50%;border:1px dashed rgba(155,77,255,.1);animation:vspin 22s linear infinite reverse}
+@keyframes vspin{to{transform:rotate(360deg)}}
+.v-orb-img{width:150px;height:150px;object-fit:contain;z-index:1;filter:drop-shadow(0 0 28px rgba(0,207,255,.5))}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px;max-width:860px;margin:0 auto}
+.stat-card{text-align:center;padding:32px 18px;border:1px solid var(--border);background:var(--card);border-radius:8px;transition:border-color .3s}
+.stat-card:hover{border-color:rgba(0,207,255,.4)}
+.stat-num{font-family:'Orbitron',sans-serif;font-weight:900;font-size:2.2rem;background:linear-gradient(135deg,var(--c),var(--p));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-lbl{font-size:.76rem;color:#99aacc;letter-spacing:1px;text-transform:uppercase;margin-top:6px;font-family:'Orbitron',sans-serif}
+
+/* FAQ */
+.faq-list{margin-top:40px;display:flex;flex-direction:column;gap:10px;max-width:800px;margin-left:auto;margin-right:auto}
+.faq-item{border:1px solid var(--border);background:var(--card);border-radius:6px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:18px 22px;
+display:flex;justify-content:space-between;align-items:center;color:#fff;
+font-family:'Orbitron',sans-serif;font-size:.74rem;letter-spacing:1px;transition:color .2s}
+.faq-q:hover,.faq-q.open{color:var(--c)}
+.faq-arr{color:var(--c);font-size:1rem;transition:transform .3s;flex-shrink:0;margin-left:14px}
+.faq-q.open .faq-arr{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 22px;color:#99aacc;font-size:.92rem;line-height:1.65;font-weight:500}
+.faq-a.open{max-height:200px;padding:0 22px 18px}
+
+/* CTA BAND */
+.cta-band{background:linear-gradient(135deg,rgba(0,207,255,.07),rgba(155,77,255,.1));
+border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+text-align:center;padding:80px 5%}
+.cta-band h2{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(1.6rem,3.5vw,2.8rem);color:#fff;margin-bottom:12px}
+.cta-band p{color:#99aacc;font-size:1rem;margin-bottom:34px}
+
+/* ── CONSULTA PAGE ── */
+.form-wrap{display:flex;align-items:center;justify-content:center;padding:100px 5% 60px;min-height:100vh}
+.form-card{width:100%;max-width:610px;background:#0d0b1a;border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 0 80px rgba(0,207,255,.1),0 30px 80px rgba(0,0,0,.6)}
+.steps-bar{display:flex;background:#07050f;border-bottom:1px solid var(--border)}
+.step-tab{flex:1;padding:14px 8px;text-align:center;position:relative;font-family:'Orbitron',sans-serif;font-size:.58rem;letter-spacing:1.5px;color:#6677aa;transition:color .3s;cursor:default;text-transform:uppercase}
+.step-tab.active{color:var(--c)}
+.step-tab.done{color:var(--p)}
+.step-tab::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--c),var(--p));transform:scaleX(0);transition:transform .35s}
+.step-tab.active::after,.step-tab.done::after{transform:scaleX(1)}
+.step-num{display:block;font-size:.95rem;font-weight:900;margin-bottom:3px;color:#fff}
+.step-tab.active .step-num{color:var(--c)}
+.step-tab.done .step-num{color:var(--p)}
+.flow-switch{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:18px 30px;border-bottom:1px solid var(--border);background:rgba(0,207,255,.025)}
+.flow-option{appearance:none;text-align:left;padding:14px;border:1px solid rgba(0,207,255,.18);border-radius:8px;background:#0a0815;color:#b8c3e0;cursor:pointer;font-family:'Rajdhani',sans-serif;transition:.2s}
+.flow-option:hover,.flow-option.active{border-color:var(--c);background:rgba(0,207,255,.09);color:#fff;box-shadow:0 0 18px rgba(0,207,255,.12)}
+.flow-option span{display:inline-block;color:var(--c);margin-right:7px;font-size:1rem}.flow-option strong{font-family:'Orbitron',sans-serif;font-size:.69rem;letter-spacing:.5px}.flow-option small{display:block;margin-top:6px;color:#93a1c4;font-size:.75rem;line-height:1.2}
+@media(max-width:480px){.flow-switch{padding:14px;gap:7px}.flow-option{padding:11px}.flow-option strong{font-size:.6rem}.flow-option small{font-size:.67rem}}
+.form-body{padding:30px 30px 22px}
+.form-title{font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.1rem;color:#fff;margin-bottom:5px;letter-spacing:1px}
+.form-sub{font-size:.95rem;color:#99aacc;margin-bottom:24px;font-weight:500}
+.field-group{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.field-group.full{grid-template-columns:1fr}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-family:'Orbitron',sans-serif;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--c);font-weight:600}
+.field input,.field select,.field textarea{background:#1a1530;border:1.5px solid #2a3060;border-radius:6px;padding:12px 14px;color:#fff;font-family:'Rajdhani',sans-serif;font-size:.95rem;font-weight:600;outline:none;transition:border-color .2s;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--c);box-shadow:0 0 0 3px rgba(0,207,255,.1)}
+.field input::placeholder,.field textarea::placeholder{color:#445070;font-weight:400}
+.field select option{background:#1a1530;color:#fff}
+.field textarea{resize:vertical;min-height:80px}
+.species-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.species-btn{background:#1a1530;border:1.5px solid #2a3060;border-radius:7px;padding:12px 6px;text-align:center;cursor:pointer;transition:all .2s;color:#ccd6ff;font-size:.82rem;font-weight:700}
+.species-btn:hover{border-color:var(--c);color:#fff}
+.species-btn.selected{background:rgba(0,207,255,.12);border-color:var(--c);color:var(--c)}
+.species-btn span{display:block;font-size:1.6rem;margin-bottom:4px}
+.date-row{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;margin-top:8px}
+.date-btn{flex-shrink:0;background:#1a1530;border:1.5px solid #2a3060;border-radius:6px;padding:9px 12px;cursor:pointer;transition:all .2s;text-align:center;min-width:54px}
+.date-btn:hover{border-color:var(--c)}
+.date-btn.selected{background:rgba(155,77,255,.15);border-color:var(--p)}
+.date-day{font-family:'Orbitron',sans-serif;font-size:.55rem;color:#8899cc;text-transform:uppercase;letter-spacing:1px}
+.date-num{font-family:'Orbitron',sans-serif;font-size:1.05rem;font-weight:900;color:#fff;margin:2px 0}
+.date-btn.selected .date-day{color:var(--p)}
+.slots-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:8px}
+.slot{background:#1a1530;border:1.5px solid #2a3060;border-radius:5px;padding:10px 4px;text-align:center;cursor:pointer;transition:all .2s;font-family:'Orbitron',sans-serif;font-size:.66rem;color:#ccd6ff;letter-spacing:.5px;font-weight:600}
+.slot:hover{border-color:var(--c);color:#fff}
+.slot.selected{background:rgba(0,207,255,.12);border-color:var(--c);color:var(--c)}
+.slot.unavailable{opacity:.25;cursor:not-allowed;pointer-events:none}
+.summary{background:#111028;border:1.5px solid rgba(0,207,255,.2);border-radius:9px;padding:20px;margin-bottom:20px}
+.summary-title{font-family:'Orbitron',sans-serif;font-size:.65rem;letter-spacing:2px;color:var(--c);margin-bottom:14px;text-transform:uppercase}
+.summary-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:.9rem}
+.summary-row:last-child{border-bottom:none;padding-top:12px}
+.summary-row .lbl{color:#99aacc;font-weight:500}
+.summary-row .val{color:#fff;font-weight:700;text-align:right;max-width:58%}
+.price-row .val{font-family:'Orbitron',sans-serif;font-size:1.2rem;color:var(--c);text-shadow:var(--gc)}
+.pay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:8px}
+.pay-btn{background:#1a1530;border:1.5px solid #2a3060;border-radius:7px;padding:14px 6px;text-align:center;cursor:pointer;transition:all .2s;color:#ccd6ff;font-size:.76rem;font-weight:700;font-family:'Orbitron',sans-serif;letter-spacing:.5px}
+.pay-btn:hover{border-color:var(--c);color:#fff}
+.pay-btn.selected{background:rgba(0,207,255,.1);border-color:var(--c);color:var(--c)}
+.pay-btn span{display:block;font-size:1.3rem;margin-bottom:6px}
+.pix-box{margin-top:14px;padding:16px;background:#111028;border:1.5px solid rgba(0,207,255,.2);border-radius:7px;text-align:center;display:none}
+.form-footer{display:flex;justify-content:space-between;align-items:center;padding:18px 30px 26px;border-top:1px solid rgba(255,255,255,.06)}
+.btn-back{background:transparent;border:1.5px solid #3a4070;color:#ccd6ff;padding:11px 26px;border-radius:5px;font-family:'Orbitron',sans-serif;font-weight:700;font-size:.7rem;letter-spacing:2px;cursor:pointer;transition:all .2s}
+.btn-back:hover{border-color:#fff;color:#fff}
+.btn-next{background:linear-gradient(135deg,var(--c),var(--p));color:#000;padding:12px 30px;border-radius:5px;border:none;font-family:'Orbitron',sans-serif;font-weight:900;font-size:.73rem;letter-spacing:2px;cursor:pointer;transition:all .25s;box-shadow:0 0 22px rgba(0,207,255,.28)}
+.btn-next:hover{transform:translateY(-2px);box-shadow:0 0 38px rgba(0,207,255,.45)}
+.step-indicator{font-family:'Orbitron',sans-serif;font-size:.62rem;color:#6677aa;letter-spacing:2px}
+.success-screen{display:none;text-align:center;padding:52px 30px}
+.success-icon{font-size:3.6rem;margin-bottom:16px;animation:pop .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.success-screen h2{font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.3rem;color:#fff;margin-bottom:10px}
+.success-screen p{color:#99aacc;font-size:.95rem;line-height:1.6;margin-bottom:24px}
+.success-detail{background:#111028;border:1.5px solid rgba(0,207,255,.2);border-radius:9px;padding:20px;margin-bottom:24px;text-align:left}
+
+/* ── LOGIN PAGE ── */
+.login-wrap{display:flex;align-items:center;justify-content:center;padding:90px 5% 40px;min-height:100vh}
+.login-card{width:100%;max-width:410px;background:#0d0b1a;border:1px solid var(--border);border-radius:16px;padding:36px 32px;box-shadow:0 0 80px rgba(0,207,255,.1),0 30px 80px rgba(0,0,0,.6)}
+.card-logo{text-align:center;margin-bottom:24px}
+.card-logo img{height:56px;filter:drop-shadow(0 0 20px var(--c)) drop-shadow(0 0 40px rgba(155,77,255,.3));animation:logofloat 4s ease-in-out infinite}
+.card-brand{font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.4rem;letter-spacing:4px;margin-top:8px;background:linear-gradient(90deg,var(--c),var(--p));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.card-tagline{font-size:.82rem;color:#6677aa;margin-top:3px;letter-spacing:1px}
+.auth-tabs{display:flex;background:#070515;border:1px solid rgba(0,207,255,.12);border-radius:7px;padding:3px;margin-bottom:24px;gap:3px}
+.auth-tab{flex:1;padding:9px;text-align:center;border-radius:5px;cursor:pointer;font-family:'Orbitron',sans-serif;font-size:.65rem;letter-spacing:2px;color:#6677aa;transition:all .25s;font-weight:700}
+.auth-tab.active{background:linear-gradient(135deg,rgba(0,207,255,.15),rgba(155,77,255,.15));color:#fff;border:1px solid var(--border)}
+.p-field{margin-bottom:16px}
+.p-field label{display:block;font-family:'Orbitron',sans-serif;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--c);margin-bottom:7px;font-weight:600}
+.p-field input{width:100%;background:#1a1530;border:1.5px solid #2a3060;border-radius:7px;padding:13px 15px;color:#fff;font-family:'Rajdhani',sans-serif;font-size:.98rem;font-weight:600;outline:none;transition:border-color .2s}
+.p-field input:focus{border-color:var(--c);box-shadow:0 0 0 3px rgba(0,207,255,.1)}
+.p-field input::placeholder{color:#445070;font-weight:400}
+.pass-wrap{position:relative}
+.pass-wrap input{padding-right:44px}
+.pass-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#556080;font-size:1rem;transition:color .2s}
+.pass-toggle:hover{color:var(--c)}
+.forgot{text-align:right;margin-top:-8px;margin-bottom:16px}
+.forgot a{font-size:.8rem;color:#6677aa;text-decoration:none;transition:color .2s;cursor:pointer}
+.forgot a:hover{color:var(--c)}
+.btn-submit{width:100%;background:linear-gradient(135deg,var(--c),var(--p));color:#000;padding:14px;border-radius:7px;border:none;font-family:'Orbitron',sans-serif;font-weight:900;font-size:.8rem;letter-spacing:2px;cursor:pointer;transition:all .25s;box-shadow:0 0 22px rgba(0,207,255,.25)}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 0 38px rgba(0,207,255,.45)}
+.divider{display:flex;align-items:center;gap:10px;margin:18px 0}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.07)}
+.divider span{font-size:.72rem;color:#445070;letter-spacing:2px}
+.social-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.btn-social{background:#1a1530;border:1.5px solid #2a3060;border-radius:7px;padding:11px;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;transition:all .2s;color:#ccd6ff;font-size:.8rem;font-weight:700;font-family:'Rajdhani',sans-serif}
+.btn-social:hover{border-color:var(--c);color:#fff}
+.card-footer-txt{text-align:center;margin-top:20px;font-size:.83rem;color:#556080}
+.card-footer-txt a{color:var(--c);text-decoration:none;font-weight:700;cursor:pointer}
+.err{background:rgba(255,79,107,.08);border:1px solid rgba(255,79,107,.3);border-radius:6px;padding:9px 13px;font-size:.83rem;color:#ff8099;margin-bottom:14px;display:none;font-weight:500}
+.err.show{display:block}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* ── SOBRE PAGE ── */
+.sobre-hero{min-height:55vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:130px 5% 70px;position:relative;overflow:hidden;
+background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(0,207,255,.07) 0%,transparent 70%),var(--darker)}
+.tl-wrap{max-width:860px;margin:0 auto;position:relative}
+.tl-wrap::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,var(--border),transparent);transform:translateX(-50%)}
+.tl-item{display:grid;grid-template-columns:1fr 56px 1fr;align-items:center;margin-bottom:52px}
+.tl-left{text-align:right;padding-right:36px}
+.tl-right{padding-left:36px}
+.tl-dot{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--c),var(--p));display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin:0 auto;box-shadow:0 0 20px rgba(0,207,255,.4)}
+.tl-year{font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.3rem;color:var(--c);text-shadow:var(--gc);margin-bottom:5px}
+.tl-card{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:20px;transition:border-color .3s}
+.tl-card:hover{border-color:rgba(0,207,255,.4)}
+.tl-card .tag{display:inline-block;background:rgba(0,207,255,.1);border:1px solid rgba(0,207,255,.2);color:var(--c);font-family:'Orbitron',sans-serif;font-size:.56rem;letter-spacing:2px;padding:3px 9px;border-radius:2px;margin-bottom:8px}
+.tl-card h3{font-family:'Orbitron',sans-serif;font-size:.82rem;color:#fff;letter-spacing:1px;margin-bottom:7px}
+.tl-card p{font-size:.92rem;color:#99aacc;line-height:1.6;font-weight:500}
+.eco-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;max-width:960px;margin:44px auto 0}
+.eco-card{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:28px 22px;transition:all .3s;position:relative;overflow:hidden}
+.eco-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--c),var(--p));transform:scaleX(0);transition:transform .35s;transform-origin:left}
+.eco-card:hover{border-color:rgba(0,207,255,.4);transform:translateY(-4px)}
+.eco-card:hover::before{transform:scaleX(1)}
+.eco-icon{font-size:2.2rem;margin-bottom:12px}
+.eco-badge{display:inline-block;background:rgba(0,207,255,.1);border:1px solid rgba(0,207,255,.2);color:var(--c);font-family:'Orbitron',sans-serif;font-size:.56rem;letter-spacing:2px;padding:3px 9px;border-radius:2px;margin-bottom:10px}
+.eco-card h3{font-family:'Orbitron',sans-serif;font-size:.84rem;color:#fff;letter-spacing:1px;margin-bottom:7px}
+.eco-card p{font-size:.9rem;color:#99aacc;line-height:1.58;font-weight:500}
+.values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;max-width:940px;margin:40px auto 0}
+.val-card{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:26px 20px;text-align:center;transition:all .3s}
+.val-card:hover{border-color:rgba(155,77,255,.4);transform:translateY(-3px)}
+.val-icon{font-size:1.9rem;margin-bottom:10px}
+.val-card h4{font-family:'Orbitron',sans-serif;font-size:.78rem;color:#fff;letter-spacing:1px;margin-bottom:7px}
+.val-card p{font-size:.86rem;color:#99aacc;line-height:1.55;font-weight:500}
+.mission-sec{padding:80px 5%;background:linear-gradient(135deg,rgba(0,207,255,.07),rgba(155,77,255,.1));border-top:1px solid var(--border);border-bottom:1px solid var(--border);text-align:center}
+.mission-sec blockquote{font-family:'Orbitron',sans-serif;font-weight:700;font-size:clamp(1rem,2.2vw,1.6rem);color:#fff;line-height:1.45;max-width:720px;margin:0 auto 28px;letter-spacing:.5px}
+
+/* ── PAINEL ── */
+.painel-wrap{display:flex;min-height:100vh}
+.sidebar{width:230px;flex-shrink:0;background:#07050f;border-right:1px solid var(--border);display:flex;flex-direction:column;min-height:100vh;position:fixed;left:0;top:0;bottom:0;z-index:200;transition:transform .3s}
+.sidebar-logo{padding:20px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:9px;cursor:pointer}
+.sidebar-logo img{height:30px;filter:drop-shadow(0 0 7px var(--c))}
+.sidebar-brand{font-family:'Orbitron',sans-serif;font-weight:900;font-size:.95rem;letter-spacing:3px;background:linear-gradient(90deg,var(--c),var(--p));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sidebar-user{padding:18px;border-bottom:1px solid var(--border);text-align:center}
+.avatar{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,rgba(0,207,255,.2),rgba(155,77,255,.2));border:2px solid var(--c);display:flex;align-items:center;justify-content:center;font-size:1.5rem;overflow:hidden;cursor:pointer;margin:0 auto 9px}
+.avatar img{width:100%;height:100%;object-fit:cover;display:none}
+.user-name{font-family:'Orbitron',sans-serif;font-size:.76rem;color:#fff;font-weight:700;letter-spacing:1px}
+.user-email{font-size:.74rem;color:#556080;margin-top:2px}
+.nav-menu{flex:1;padding:12px 0;overflow-y:auto}
+.nav-item{display:flex;align-items:center;gap:11px;padding:12px 18px;cursor:pointer;transition:all .2s;color:#99aacc;font-weight:600;font-size:.9rem;border-left:3px solid transparent}
+.nav-item:hover{color:#fff;background:rgba(0,207,255,.05)}
+.nav-item.active{color:var(--c);background:rgba(0,207,255,.08);border-left-color:var(--c)}
+.nav-item .icon{font-size:1rem;width:20px;text-align:center}
+.nav-sep{height:1px;background:rgba(255,255,255,.05);margin:6px 14px}
+.sidebar-footer{padding:14px 18px;border-top:1px solid var(--border)}
+.btn-logout{width:100%;background:transparent;border:1px solid rgba(255,79,107,.3);color:#ff8099;padding:9px;border-radius:6px;cursor:pointer;font-family:'Orbitron',sans-serif;font-size:.62rem;letter-spacing:2px;transition:all .2s;font-weight:700}
+.btn-logout:hover{background:rgba(255,79,107,.1);border-color:#ff8099}
+.painel-main{margin-left:230px;flex:1;display:flex;flex-direction:column;min-height:100vh}
+.topbar{background:rgba(7,5,15,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:13px 26px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.topbar-title{font-family:'Orbitron',sans-serif;font-weight:900;font-size:.86rem;color:#fff;letter-spacing:2px}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.notif-btn{background:rgba(0,207,255,.08);border:1px solid var(--border);width:34px;height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.95rem;position:relative;transition:all .2s}
+.notif-dot{position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--pk);box-shadow:0 0 7px var(--pk)}
+.status-online{display:flex;align-items:center;gap:5px;font-size:.72rem;color:var(--c);font-family:'Orbitron',sans-serif;letter-spacing:1px}
+.menu-toggle{display:none;background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer}
+.p-content{flex:1;padding:26px;overflow-y:auto}
+.p-section{display:none}
+.p-section.active{display:block}
+.p-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:24px}
+.p-stat{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:20px 18px;transition:border-color .3s}
+.p-stat:hover{border-color:rgba(0,207,255,.4)}
+.p-stat-icon{font-size:1.4rem;margin-bottom:8px}
+.p-stat-val{font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.5rem;background:linear-gradient(135deg,var(--c),var(--p));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.p-stat-lbl{font-size:.74rem;color:#99aacc;margin-top:3px;font-family:'Orbitron',sans-serif;letter-spacing:.5px}
+.sec-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.p-sec-tag{font-family:'Orbitron',sans-serif;font-size:.6rem;letter-spacing:3px;color:var(--c);margin-bottom:5px}
+.p-sec-title{font-family:'Orbitron',sans-serif;font-weight:900;font-size:.9rem;color:#fff;letter-spacing:1px}
+.btn-sm{background:linear-gradient(135deg,var(--c),var(--p));color:#000;padding:8px 16px;border-radius:4px;border:none;cursor:pointer;font-family:'Orbitron',sans-serif;font-weight:900;font-size:.62rem;letter-spacing:2px;transition:all .2s}
+.btn-sm:hover{transform:translateY(-1px);box-shadow:0 0 18px rgba(0,207,255,.3)}
+.consult-list{display:flex;flex-direction:column;gap:10px}
+.consult-card{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:16px 18px;display:flex;align-items:center;gap:14px;transition:border-color .3s}
+.consult-card:hover{border-color:rgba(0,207,255,.35)}
+.consult-icon{width:42px;height:42px;border-radius:9px;background:rgba(0,207,255,.1);border:1px solid rgba(0,207,255,.2);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.consult-info{flex:1}
+.consult-info h4{font-family:'Orbitron',sans-serif;font-size:.74rem;color:#fff;letter-spacing:1px;margin-bottom:3px}
+.consult-info p{font-size:.84rem;color:#99aacc;font-weight:500}
+.consult-meta{text-align:right;flex-shrink:0}
+.consult-date{font-family:'Orbitron',sans-serif;font-size:.62rem;color:#556080;letter-spacing:1px;margin-bottom:5px}
+.badge{display:inline-block;padding:3px 9px;border-radius:3px;font-family:'Orbitron',sans-serif;font-size:.56rem;letter-spacing:1px;font-weight:700}
+.badge-done{background:rgba(0,207,255,.12);color:var(--c);border:1px solid rgba(0,207,255,.25)}
+.badge-pending{background:rgba(155,77,255,.12);color:var(--p);border:1px solid rgba(155,77,255,.25)}
+.next-banner{background:linear-gradient(135deg,rgba(0,207,255,.08),rgba(155,77,255,.1));border:1px solid var(--border);border-radius:11px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:14px}
+.next-info .lbl{font-family:'Orbitron',sans-serif;font-size:.6rem;letter-spacing:3px;color:var(--c);margin-bottom:5px}
+.next-info h3{font-family:'Orbitron',sans-serif;font-size:.9rem;color:#fff;letter-spacing:1px;margin-bottom:3px}
+.next-info p{font-size:.86rem;color:#99aacc;font-weight:500}
+.pets-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.pet-card{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:20px 14px;text-align:center;transition:all .3s;cursor:pointer}
+.pet-card:hover{border-color:rgba(0,207,255,.4);transform:translateY(-3px)}
+.pet-emoji{font-size:2.4rem;margin-bottom:8px}
+.pet-name{font-family:'Orbitron',sans-serif;font-size:.78rem;color:#fff;letter-spacing:1px;margin-bottom:3px}
+.pet-info{font-size:.8rem;color:#99aacc;font-weight:500;line-height:1.5}
+.pet-card.add-pet{border-style:dashed;border-color:#2a3060;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:130px;color:#556080}
+.pet-card.add-pet:hover{border-color:var(--c);color:var(--c)}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.profile-avatar-sec{grid-column:1/-1;display:flex;align-items:center;gap:20px;background:var(--card);border:1px solid var(--border);border-radius:9px;padding:22px}
+.profile-avatar-big{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,rgba(0,207,255,.2),rgba(155,77,255,.2));border:2px solid var(--c);display:flex;align-items:center;justify-content:center;font-size:1.8rem;overflow:hidden;flex-shrink:0}
+.profile-avatar-big img{width:100%;height:100%;object-fit:cover;display:none}
+.profile-avatar-info h4{font-family:'Orbitron',sans-serif;font-size:.78rem;color:#fff;letter-spacing:1px;margin-bottom:5px}
+.profile-avatar-info p{font-size:.8rem;color:#99aacc;margin-bottom:10px}
+.btn-upload{background:rgba(0,207,255,.1);border:1px solid rgba(0,207,255,.3);color:var(--c);padding:7px 16px;border-radius:5px;cursor:pointer;font-family:'Orbitron',sans-serif;font-size:.62rem;letter-spacing:2px;transition:all .2s;font-weight:700}
+.btn-upload:hover{background:rgba(0,207,255,.2)}
+.pf{display:flex;flex-direction:column;gap:6px}
+.pf label{font-family:'Orbitron',sans-serif;font-size:.58rem;letter-spacing:2px;color:var(--c);text-transform:uppercase;font-weight:600}
+.pf input,.pf select{background:#1a1530;border:1.5px solid #2a3060;border-radius:6px;padding:12px 14px;color:#fff;font-family:'Rajdhani',sans-serif;font-size:.93rem;font-weight:600;outline:none;transition:border-color .2s}
+.pf input:focus{border-color:var(--c);box-shadow:0 0 0 3px rgba(0,207,255,.1)}
+.pf input::placeholder{color:#445070;font-weight:400}
+.pay-table{width:100%;border-collapse:collapse}
+.pay-table th{font-family:'Orbitron',sans-serif;font-size:.58rem;letter-spacing:2px;color:var(--c);text-align:left;padding:12px 15px;border-bottom:1px solid var(--border);text-transform:uppercase}
+.pay-table td{padding:13px 15px;border-bottom:1px solid rgba(255,255,255,.05);font-size:.88rem;color:#99aacc;font-weight:500}
+.pay-table tr:hover td{background:rgba(0,207,255,.03);color:#fff}
+.pay-table td:first-child{color:#fff;font-weight:600}
+.pay-val{font-family:'Orbitron',sans-serif;font-size:.82rem;color:var(--c)!important}
+
+/* FOOTER */
+footer{background:var(--darker);padding:40px 5%;border-top:1px solid rgba(255,255,255,.05);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.ft-logo{display:flex;align-items:center;gap:9px}
+.ft-logo img{height:28px;filter:drop-shadow(0 0 6px var(--c))}
+.ft-brand{font-family:'Orbitron',sans-serif;font-weight:900;font-size:.95rem;letter-spacing:3px;background:linear-gradient(90deg,var(--c),var(--p));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ft-links{display:flex;gap:20px;flex-wrap:wrap}
+.ft-links a{color:#556080;font-size:.82rem;text-decoration:none;transition:color .2s;cursor:pointer}
+.ft-links a:hover{color:var(--c)}
+.ft-legal{width:100%;font-size:.68rem;color:#2a3050;text-align:center;padding-top:18px;border-top:1px solid rgba(255,255,255,.04);line-height:1.7}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:768px){
+.feat-grid{grid-template-columns:1fr}
+.feat-visual{display:none}
+.hero h1{font-size:1.9rem}
+.price-card{padding:20px 22px}
+.pc-price{font-size:2.4rem}
+.tl-wrap::before{left:22px}
+.tl-item{grid-template-columns:38px 1fr}
+.tl-left{display:none}
+.tl-right{padding-left:18px}
+.sidebar{transform:translateX(-100%)}
+.sidebar.open{transform:translateX(0)}
+.painel-main{margin-left:0}
+.menu-toggle{display:block}
+.profile-grid{grid-template-columns:1fr}
+.field-group,.field-row{grid-template-columns:1fr}
+.slots-grid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+<link href="professional-landing.css" rel="stylesheet">
+
+
+<style id="vetrixy-mobile-nav-fix">
+/* Correção isolada do cabeçalho mobile; sem alterar autenticação ou dashboard. */
+.vet-login-short{display:none}
+@media(max-width:768px){
+  body > nav{padding:10px 12px;gap:8px;min-width:0}
+  body > nav .nav-logo{flex:0 1 auto;min-width:0;gap:6px}
+  body > nav .nav-logo img{height:28px;flex-shrink:0}
+  body > nav .nav-brand{font-size:.82rem;letter-spacing:1px;white-space:nowrap}
+  body > nav .nav-right{gap:7px;flex:0 0 auto}
+  body > nav .nav-right > .nav-link:not(.vet-login-link){display:none}
+  body > nav .vet-login-link{font-size:.72rem;letter-spacing:0;white-space:nowrap;padding:7px 2px}
+  body > nav .vet-login-full{display:none}
+  body > nav .vet-login-short{display:inline}
+  body > nav .btn-nav{padding:9px 10px;font-size:.64rem;letter-spacing:0;white-space:nowrap}
+}
+@media(max-width:370px){
+  body > nav{padding-left:8px;padding-right:8px;gap:4px}
+  body > nav .nav-brand{font-size:.72rem;letter-spacing:0}
+  body > nav .nav-logo img{height:24px}
+  body > nav .nav-right{gap:4px}
+  body > nav .vet-login-link{font-size:.67rem}
+  body > nav .btn-nav{font-size:.59rem;padding:8px 7px}
+}
+</style>
+<link rel="stylesheet" href="nexus-checkout.css">
+<link rel="stylesheet" href="nexus-atendimento.css">
+<style>
+#page-home .hero-logo{display:block;height:auto;width:min(185px,44vw);margin:0 auto 14px}
+#page-home .hero{padding-top:90px;padding-bottom:56px;min-height:92svh}
+#page-home .hero-content{width:100%;padding-inline:0}
+#page-home .hero h1{font-size:clamp(1.68rem,5.7vw,4rem);text-wrap:balance;line-height:1.12}
+#page-home .hero-sub{max-width:595px;margin-bottom:22px;color:#c6d2eb;line-height:1.47;text-wrap:balance}
+#page-home .price-card{margin-bottom:22px;padding:20px 28px}
+#page-home .pc-label,#page-home .pc-sub{color:#b8c6e5}
+#page-home .pc-timer{color:#c2a9ff;line-height:1.5;letter-spacing:1px;flex-wrap:wrap}
+#page-home .vx-guide,#page-home .faq-a a{color:#77dfff;text-decoration:underline;text-underline-offset:4px}
+#page-home .vx-guide{display:inline-block;margin:16px auto 0;padding:8px;line-height:1.5;font-size:1rem;font-weight:600}
+#page-home .faq-a.open{max-height:40rem}
+#page-home .stat-num{font-size:clamp(1.1rem,3.6vw,2rem)}
+#page-home .cta-band p:last-child{color:#a7b4d5!important}
+#page-home .ft-legal,#page-home .ft-links a{color:#acbad0}
+@media(max-width:700px){
+#page-home .hero{padding:77px 15px 56px;min-height:0}
+#page-home .hero-logo{width:136px;margin-bottom:12px}
+#page-home .status-pill{margin-bottom:14px}
+#page-home .hero h1{font-size:clamp(1.5rem,7.5vw,2.7rem);margin-bottom:14px}
+#page-home .hero-sub{font-size:1rem;margin-bottom:17px}
+#page-home .price-card{padding:15px 9px;margin-bottom:16px}
+#page-home .pc-timer{font-size:.62rem;gap:3px}
+#page-home .vx-guide{max-width:83%;margin-top:10px}
+#page-home .stats-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+#page-home .stat-card{min-width:0;padding-inline:4px}
+}
+</style>
+<style>#vx-estornos{padding:18px 19px;margin:0 0 12px;background:#0c1226;border:1px solid #263854;border-radius:14px;color:#ccd8ef;font:400 14px/1.5 system-ui,Arial,sans-serif;text-align:left;overflow-wrap:anywhere}
+#vx-estornos h3{font:700 17px/1.3 system-ui,Arial,sans-serif;margin:0 0 8px;color:#f6f8ff}
+#vx-estornos strong{color:#fff}#vx-estornos small{display:block;margin-top:12px;color:#afbfdb;font-size:12px}
+#vx-estornos p,#vx-estornos dd,#vx-estornos dl{margin:0}
+#vx-estornos dt{font-weight:700;color:#70dafc;border-top:1px solid #263453;margin:12px 0 3px;padding-top:10px}
+#vx-estornos dt:first-child{color:#d0b2ff}</style>
+<style>@media(max-width:700px){body:has(#page-consulta.active) #chat-btn{bottom:8px;right:6px;width:39px;height:39px}#vx-estornos{scroll-margin-top:80px}#vx-estornos h3{scroll-margin-top:80px}}</style><style>
+#chat-btn img,#chat-header img,#page-login .card-logo img{filter:none!important;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse at center,black 40%,transparent 69%);mask-image:radial-gradient(ellipse at center,black 40%,transparent 69%);background:transparent;border:none;box-shadow:none}#chat-btn img{width:48px;height:48px;max-width:100%;max-height:100%;object-fit:contain}#page-login .card-logo img{height:76px;width:76px;object-fit:contain}
+.vtx-support{font:500 15px/1.45 system-ui,sans-serif;color:#ecebf9;text-align:center;padding:12px 14px;margin:12px auto;border:1px solid #29504c;background:#0b1b23;border-radius:14px;max-width:540px}
+.vtx-direct{display:inline-block;color:#74f0b0!important;font:600 14px/1.55 system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;padding:5px 0}
+.vtx-direct:focus-visible,#wa-float:focus-visible{outline:3px solid white;outline-offset:3px}
+#wa-float{bottom:100px;right:28px}
+#wa-tooltip{opacity:1;bottom:110px;right:96px}
+#chat-box.open{z-index:502}
+body:has(#chat-box.open) #wa-tooltip{opacity:0}
+@media(max-width:760px){#wa-float{width:48px;height:48px;right:12px;bottom:calc(150px + env(safe-area-inset-bottom))}#wa-tooltip{opacity:1;right:66px;bottom:calc(158px + env(safe-area-inset-bottom));font-size:12px;padding:6px 9px}body:has(#page-consulta.active) #wa-tooltip{display:none}body:has(#page-consulta.active) #wa-float{width:42px;height:42px;bottom:54px;right:5px;font-size:21px}#page-consulta .form-wrap{padding-bottom:120px}}
+</style><style id="vex-mobile-hotfix">
+#vex-actions{display:flex;flex-wrap:wrap;gap:8px;padding:9px 12px;border-top:1px solid rgba(0,207,255,.18);flex-shrink:0}
+#vex-actions button,#vex-actions a{flex:1 1 130px;padding:10px 8px;border:0;border-radius:7px;font:700 12px/1.3 system-ui,sans-serif;text-align:center;cursor:pointer;text-decoration:none}
+#vex-actions button{background:linear-gradient(125deg,#00cfff,#9b4dff);color:#050617}
+#vex-actions a{background:#143b30;color:#a7ffd4}
+#chat-input{min-width:0}
+#chat-msgs{min-height:0;overflow-wrap:anywhere}
+#chat-header>button{min-width:40px;min-height:40px}
+#page-consulta div[id^="step"]{scroll-margin-top:90px}
+.field input[aria-invalid="true"]{border-color:#ff7d9e!important;outline:1px solid #ff7d9e}
+@media(max-width:760px){
+ #chat-box{left:10px;right:10px;width:auto;max-width:calc(100vw - 20px);bottom:calc(60px + env(safe-area-inset-bottom));height:min(500px,calc(100dvh - 85px));max-height:calc(100dvh - 85px)}
+ #chat-input,#page-consulta .field input:not([type=checkbox]),#page-consulta .field textarea,#page-consulta .field select{font-size:16px}
+ #page-consulta .field{min-width:0}
+}
+</style></head>
+<body>
+<div class="orb1"></div><div class="orb2"></div>
+
+<!-- ══ NAV ══ -->
+
+<nav>
+  <div class="nav-logo" onclick="goPage('home')">
+    <img src="assets/vetrixy-logo.png" alt="Vetrixy">
+    <span class="nav-brand">VETRIXY</span>
+  </div>
+  <div class="nav-right">
+    <button class="nav-link" onclick="goPage('sobre')">Sobre</button>
+    <button class="nav-link vet-login-link" onclick="goPage('login')"><span class="vet-login-full">Área do Veterinário</span><span class="vet-login-short">Área Vet</span></button>
+    <button class="btn-nav" onclick="goPage('consulta')">INICIAR TRIAGEM</button>
+  </div>
+</nav>
+
+<!-- ══ WA FLOAT ══ -->
+<a id="wa-float" href="https://wa.me/5532999413473" target="_blank" rel="noopener noreferrer" title="Falar no WhatsApp" aria-label="Falar com a Vetrixy pelo WhatsApp">💬</a>
+<div id="wa-tooltip">WhatsApp</div>
+
+
+
+<!-- ══ CHAT BOT ══ -->
+
+<div id="chat-btn" onclick="toggleChat()">
+  <img src="assets/vetrixy-logo.png" alt="Vex IA">
+  <span class="chat-notif">1</span>
+</div>
+<div id="chat-box">
+  <div id="chat-header">
+    <div style="display:flex;align-items:center;gap:9px">
+      <img src="assets/vetrixy-logo.png" style="height:28px;filter:drop-shadow(0 0 5px #00cfff)">
+      <div>
+        <div style="font-family:Orbitron,sans-serif;font-size:.76rem;font-weight:700;color:#fff;letter-spacing:2px">VEX · ASSISTENTE</div>
+        <div style="font-size:.68rem;color:var(--c);display:flex;align-items:center;gap:4px"><span class="pdot"></span>Ajuda com o atendimento</div>
+      </div>
+    </div>
+    <button onclick="toggleChat()" style="background:none;border:none;color:#556080;cursor:pointer;font-size:1.1rem">✕</button>
+  </div>
+  <div id="chat-msgs"></div>
+  <div id="vex-actions"><button type="button" onclick="vexStart()">INICIAR TRIAGEM →</button><a href="https://wa.me/5532999413473" target="_blank" rel="noopener noreferrer">FALAR COM A EQUIPE</a></div>
+  <div id="chat-input-area">
+    <input id="chat-input" type="text" placeholder="Dúvidas sobre atendimento..." onkeydown="if(event.key==='Enter')sendMsg()">
+    <button onclick="sendMsg()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: HOME
+══════════════════════════════════════════ -->
+
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <img class="hero-logo" width="400" height="267" fetchpriority="high" decoding="async" src="assets/vetrixy-hero.png" alt="Vetrixy">
+      <div class="status-pill"><span class="pdot"></span>TELETRIAGEM VETERINÁRIA</div>
+      <h1>Veterinário <span class="gc">online</span><br>para o seu pet</h1>
+      <p class="hero-sub">Conte o que mudou com seu pet. Um médico-veterinário avalia o relato e orienta o próximo passo. Atendemos cães, gatos, aves, coelhos e outros animais exóticos.</p>
+      <div class="price-card">
+        <div class="pc-corner tl"></div><div class="pc-corner br"></div>
+        <div class="pc-label">TELETRIAGEM ONLINE</div>
+        <div class="pc-price"><sup>R$</sup><span>49</span><span class="cents">,90</span></div>
+        <div class="pc-sub">Por atendimento · Sem mensalidade</div>
+        <div class="pc-timer"><span class="pdot" style="background:var(--p);box-shadow:var(--gp)"></span>BUSCA DE PLANTONISTA <strong style="color:#fff;margin-left:4px">ATÉ 10 MINUTOS</strong></div>
+      </div>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="goPage('consulta')">INICIAR TRIAGEM</button>
+        <button class="btn-ghost" onclick="document.querySelector('.how-grid').scrollIntoView({behavior:'smooth'})">COMO FUNCIONA</button>
+      </div>
+      <div>Precisa de ajuda? <a class="vtx-direct" href="https://wa.me/5532999413473" target="_blank" rel="noopener noreferrer">WhatsApp · (32) 99941-3473</a></div>
+      <a class="vx-guide" href="/consulta-veterinaria-online/">Teletriagem ou consulta veterinária online? <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="sec sec-dark" style="text-align:center">
+    <div class="sec-tag">// NÚMEROS QUE FALAM</div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num">24/7</div><div class="stat-lbl">Solicitações pelo site</div></div>
+      <div class="stat-card"><div class="stat-num">Até 10 min</div><div class="stat-lbl">Busca de plantonista</div></div>
+      <div class="stat-card"><div class="stat-num">100%</div><div class="stat-lbl">Online e seguro</div></div>
+      <div class="stat-card"><div class="stat-num">R$ 49,90</div><div class="stat-lbl">Por teletriagem</div></div>
+    </div>
+  </section>
+
+  <section class="sec sec-mid" style="text-align:center">
+    <div class="sec-tag">// PROTOCOLO</div>
+    <h2 class="sec-title">Como <span class="gc">funciona</span></h2>
+    <p style="color:#99aacc;margin-top:10px;font-size:1rem">Preencha a triagem, pague pelo Asaas e acompanhe seu atendimento.</p>
+    <div class="how-grid">
+      <div class="how-card"><div class="how-num">01</div><h3>CADASTRO RÁPIDO</h3><p>Preencha seus dados e os do pet. Descreva o que aconteceu e, se quiser, anexe fotos ou vídeos.</p></div>
+      <div class="how-card"><div class="how-num">02</div><h3>PAGAMENTO PELO ASAAS</h3><p>A confirmação do pagamento libera sua solicitação para a fila.</p></div>
+      <div class="how-card"><div class="how-num">03</div><h3>AGUARDE O PLANTÃO</h3><p>A busca dura até 10 minutos. Se ninguém assumir, será solicitado o estorno integral.</p></div>
+    </div>
+  </section>
+
+  <section class="sec sec-dark">
+    <div class="feat-grid">
+      <div>
+        <div class="sec-tag">// DIFERENCIAIS</div>
+        <h2 class="sec-title">Por que escolher<br>a <span class="gc">Vetrixy</span>?</h2>
+        <div class="feat-list">
+          <div class="feat-row"><div class="feat-icon">🕐</div><div><h4>SOLICITAÇÕES 24H</h4><p>Você pode solicitar a triagem a qualquer hora. O atendimento depende da disponibilidade do plantão.</p></div></div>
+          <div class="feat-row"><div class="feat-icon">🔎</div><div><h4>ACOMPANHE PELO SITE</h4><p>Veja o andamento da sua solicitação online.</p></div></div>
+          <div class="feat-row"><div class="feat-icon">📋</div><div><h4>ORIENTAÇÃO PROFISSIONAL</h4><p>Cuidado e orientação online com médico-veterinário para cães e gatos.</p></div></div>
+          <div class="feat-row"><div class="feat-icon">🤖</div><div><h4>IA INTEGRADA</h4><p>Triagem inteligente que direciona ao veterinário ideal para o seu pet.</p></div></div>
+          <div class="feat-row"><div class="feat-icon">🐾</div><div><h4>ANIMAIS ATENDIDOS</h4><p>Cães, gatos, aves, coelhos, roedores e outros animais exóticos.</p></div></div>
+        </div>
+      </div>
+      <div class="feat-visual">
+        <div class="v-orb"><img class="v-orb-img" loading="lazy" decoding="async" src="assets/vetrixy-logo.png" alt="Vetrixy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-mid" style="text-align:center">
+    <div class="sec-tag">// DÚVIDAS</div>
+    <h2 class="sec-title">Perguntas <span class="gc">frequentes</span></h2>
+    <div class="faq-list">
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)">O que é a Vetrixy?<span class="faq-arr">+</span></button><div class="faq-a">A Vetrixy oferece teletriagem. O médico-veterinário avalia o relato e indica o tipo de atendimento adequado. A triagem não é uma consulta e não inclui diagnóstico, prescrição nem pedido de exames. <a href="/consulta-veterinaria-online/">Veja quando cabe uma teleconsulta.</a></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)">Quanto custa a teletriagem e quando eu pago?<span class="faq-arr">+</span></button><div class="faq-a">O pagamento de R$ 49,90 é antecipado. A fila começa após a confirmação do Asaas.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)">Há carência ou fidelidade?<span class="faq-arr">+</span></button><div class="faq-a">Não. Zero carência, zero fidelidade. Use quando precisar, quantas vezes quiser.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)">O que posso esperar do atendimento?<span class="faq-arr">+</span></button><div class="faq-a">Você conversa online com um médico-veterinário, recebe orientação profissional sobre os cuidados com o pet e pode esclarecer suas dúvidas durante o atendimento.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)">Quais animais são atendidos?<span class="faq-arr">+</span></button><div class="faq-a">Cães, gatos, aves, coelhos, roedores e animais exóticos. Informe a espécie na triagem para que a equipe conheça o seu pet.</div></div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <h2>Seu pet não pode <span class="gc">esperar.</span></h2>
+    <p>Preencha a triagem e acompanhe o andamento pelo site.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:16px">
+      <button class="btn-primary" onclick="goPage('consulta')">⚡ INICIAR TRIAGEM — R$ 49,90</button>
+    </div>
+    <p style="font-size:.76rem;color:#2a3050">Busca de plantonista por até 10 minutos após a confirmação do pagamento.</p>
+  </section>
+
+  <footer>
+    <div class="ft-logo"><img loading="lazy" decoding="async" src="assets/vetrixy-logo.png" alt="Vetrixy"><span class="ft-brand">VETRIXY</span></div>
+    <div class="ft-links">
+      <a href="/consulta-veterinaria-online/">Guia da teletriagem</a>
+      <a href='/feed'>Comunidade</a>
+      <a onclick="goPage('sobre')">Sobre</a>
+      <a onclick="goPage('consulta')">Iniciar triagem</a>
+      <a onclick="goPage('login')">Entrar</a>
+          <a href="https://instagram.com/vetrixyyy" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </div>
+    <div class="ft-legal">© 2026 Vetrixy · Stein Group · Todos os direitos reservados · vetrixy.com.br · Dr. Henrique Schuchter · Médico-veterinário · CRMV-MG 32634</div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: CONSULTA
+══════════════════════════════════════════ -->
+
+<div class="page" id="page-consulta">
+  <div class="form-wrap">
+    <div class="form-card">
+      <aside class="vtx-support">Problema com a triagem ou o pagamento? <a class="vtx-direct" href="https://wa.me/5532999413473" target="_blank" rel="noopener noreferrer">WhatsApp · (32) 99941-3473</a></aside><div class="steps-bar">
+        <div class="step-tab active" id="tab1"><span class="step-num">01</span>TUTOR</div>
+        <div class="step-tab" id="tab2"><span class="step-num">02</span>PET</div>
+        <div class="step-tab" id="tab3" hidden><span class="step-num">03</span>HORÁRIO</div>
+        <div class="step-tab" id="tab4"><span class="step-num">03</span>CONFIRMAR</div>
+      </div>
+
+
+
+  <div id="step1">
+    <div class="form-body">
+      <div class="form-title">Seus dados</div>
+      <div style="color:#c7d5ee;line-height:1.5;font-size:.96rem;margin:9px 0 10px"><strong style="color:#fff">Vamos cuidar do seu pet? 💜</strong><br>Um médico-veterinário vai avaliar seu relato e orientar você sobre o próximo passo.<br>A teletriagem não é uma consulta e não substitui o atendimento presencial quando necessário.</div>
+      <div class="form-sub">Informe seus dados para solicitar a teletriagem.</div>
+      <div class="field-group"><div class="field"><label>Nome completo</label><input type="text" id="t-nome" placeholder="João Silva" autocomplete="name"></div><div class="field"><label>WhatsApp</label><input type="tel" id="t-tel" placeholder="(11) 99999-9999" maxlength="15" autocomplete="tel"></div></div>
+    </div>
+    <div class="form-footer"><span class="step-indicator">PASSO 1 DE 3</span><button class="btn-next" onclick="goStep(2)">PRÓXIMO →</button></div>
+  </div>
+
+  <div id="step2" style="display:none">
+    <div class="form-body">
+      <div class="form-title">Dados do pet</div>
+      <div class="form-sub">Nos conte sobre quem precisa de cuidado.</div>
+      <div class="field-group full" style="margin-bottom:18px">
+        <div class="field"><label>Espécie</label>
+          <div class="species-grid">
+            <div class="species-btn" onclick="selSp(this,'Cão')"><span>🐶</span>Cão</div>
+            <div class="species-btn" onclick="selSp(this,'Gato')"><span>🐱</span>Gato</div>
+            <div class="species-btn" onclick="selSp(this,'Ave')"><span>🦜</span>Ave</div>
+            <div class="species-btn" onclick="selSp(this,'Coelho')"><span>🐰</span>Coelho</div>
+            <div class="species-btn" onclick="selSp(this,'Roedor')"><span>🐹</span>Roedor</div>
+            <div class="species-btn" onclick="selSp(this,'Outro')"><span>🐾</span>Outro</div>
+          </div>
+        </div>
+      </div>
+      <div class="field-group"><div class="field"><label>Nome do pet</label><input type="text" id="p-nome" placeholder="Ex: Thor"></div><div class="field"><label>Raça</label><input type="text" id="p-raca" placeholder="Ex: Golden Retriever"></div></div>
+      <div class="field-group"><div class="field"><label>Idade</label><input type="text" id="p-idade" placeholder="Ex: 3 anos"></div><div class="field"><label>Peso</label><input type="text" id="p-peso" placeholder="Ex: 12 kg"></div></div>
+      <div class="field-group full"><div class="field"><label for="p-sint">O que está acontecendo com seu pet? (opcional)</label><textarea id="p-sint" rows="2" maxlength="500" style="min-height:76px" placeholder="Conte em uma ou duas frases, se quiser"></textarea></div></div>
+      <div class="field-group full"><div class="field"><label>Urgência</label><select id="p-urg"><option value="">Selecione...</option><option>🟢 Rotina - Sem urgência</option><option>🟡 Moderada - Consultar hoje</option><option>🔴 Urgente - Preciso agora</option></select></div></div>
+    </div>
+    <div class="form-footer"><button class="btn-back" onclick="goStep(1)">← VOLTAR</button><button class="btn-next" onclick="goStep(3)">PRÓXIMO →</button></div>
+  </div>
+
+  <div id="step3" style="display:none">
+    <div class="form-body">
+      <div class="form-title">Escolha o horário</div>
+      <div class="form-sub">Selecione data e horário da consulta.</div>
+      <div class="field" style="margin-bottom:20px"><label>Data</label><div class="date-row" id="date-row"></div></div>
+      <div class="field" style="margin-bottom:20px"><label>Horário disponível</label><div class="slots-grid" id="slots-grid"></div></div>
+      <div class="field-group full"><div class="field"><label>Tipo de consulta</label><select id="tipo"><option value="">Selecione...</option><option>📹 Videochamada (padrão)</option><option>💬 Chat com veterinário</option></select></div></div>
+    </div>
+    <div class="form-footer"><button class="btn-back" onclick="goStep(2)">← VOLTAR</button><button class="btn-next" onclick="goStep(4)">PRÓXIMO →</button></div>
+  </div>
+
+  <div id="step4" style="display:none">
+    <div class="form-body">
+      <div class="form-title">Confirmar</div>
+      <div class="form-sub">Revise os dados antes do pagamento.</div>
+      <div class="summary">
+        <div class="summary-title">// RESUMO</div>
+        <div class="summary-row"><span class="lbl">Tutor</span><span class="val" id="s-tutor">—</span></div>
+        <div class="summary-row"><span class="lbl">Pet</span><span class="val" id="s-pet">—</span></div>
+        <div class="summary-row"><span class="lbl">Espécie</span><span class="val" id="s-esp">—</span></div>
+        <div class="summary-row"><span class="lbl">Motivo</span><span class="val" id="s-mot">—</span></div>
+        <div class="summary-row"><span class="lbl">Horário</span><span class="val" id="s-hor">—</span></div>
+        <div class="summary-row price-row"><span class="lbl">Pagamento antecipado</span><span class="val">R$ 49,90</span></div>
+      </div>
+      <p style="font-size:.82rem;color:#99aacc;margin-bottom:16px;text-align:center">A fila começa após a confirmação do Asaas.</p>
+      <section id="vx-estornos" aria-labelledby="vx-ref-title">
+<h3 id="vx-ref-title">Como funciona o estorno?</h3>
+<p>Se nenhum veterinário assumir em até 10 minutos após a confirmação do pagamento, a Vetrixy solicitará a devolução integral de <strong>R$ 49,90</strong>.</p>
+<dl>
+<dt>Boleto</dt><dd>O Asaas cobra da Vetrixy <strong>R$ 5,00</strong> por estorno de boleto. Se você cancelar, a tarifa só poderá ser repassada quando permitido por lei e pelas condições do serviço. Não há desconto nos casos de reembolso integral. O Asaas analisa e efetua a devolução em até 2 dias úteis após receber os dados solicitados.</dd>
+<dt>Pix</dt><dd>O valor volta à conta de origem após o processamento. Acompanhe o extrato do seu banco. A devolução pode não ser imediata.</dd>
+<dt>Cartão de crédito</dt><dd>O estorno pode levar até 10 dias úteis para aparecer na fatura. Se ela já fechou, confira a próxima.</dd>
+<dt>Cartão de débito</dt><dd>O Asaas envia um link por e-mail e SMS. Você tem 14 dias para enviar os dados bancários e documentos. A transferência é processada depois dessa etapa.</dd>
+</dl>
+<small>As opções de pagamento disponíveis aparecem no Asaas. Acompanhe a confirmação do estorno.</small>
+</section>
+      <p id="checkout-availability" role="alert" hidden>Pagamento indisponível no momento. Nenhuma cobrança foi criada.</p>
+    </div>
+    <div class="form-footer"><button class="btn-back" onclick="goStep(2)">← VOLTAR</button><button class="btn-next" aria-describedby="vx-estornos" onclick="confirmConsulta()">GERAR PAGAMENTO</button></div>
+  </div>
+
+</div>
+
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: LOGIN
+══════════════════════════════════════════ -->
+
+<div class="page" id="page-login">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="card-logo">
+        <img src="assets/vetrixy-logo.png" alt="Vetrixy">
+        <div class="card-brand">VETRIXY</div>
+        <div class="card-tagline">Veterinário Online 24h</div>
+      </div>
+      <div class="status-pill"><span class="pdot"></span>SISTEMA ONLINE · VETS DISPONÍVEIS</div>
+      <div class="auth-tabs">
+        <div class="auth-tab active" id="tab-login" onclick="switchTab('login')">ENTRAR</div>
+        <div class="auth-tab" id="tab-register" onclick="switchTab('register')">CADASTRAR</div>
+      </div>
+      <div class="err" id="err-msg"></div>
+      <div id="auth-form">
+        <div id="reg-fields" style="display:none">
+          <div class="field-row" style="margin-bottom:14px">
+            <div class="p-field"><label>Nome</label><input type="text" id="reg-nome" placeholder="Seu nome"></div>
+            <div class="p-field"><label>WhatsApp</label><input type="text" id="reg-tel" placeholder="(11) 99999-9999" maxlength="15"></div>
+          </div>
+        </div>
+        <div class="p-field"><label>E-mail</label><input type="email" id="auth-email" placeholder="seu@email.com"></div>
+        <div class="p-field"><label>Senha</label><div class="pass-wrap"><input type="password" id="auth-senha" placeholder="••••••••"><button class="pass-toggle" onclick="togglePass()" type="button">👁</button></div></div>
+        <div class="p-field" id="field-s2" style="display:none"><label>Confirmar senha</label><input type="password" id="auth-s2" placeholder="••••••••"></div>
+        <div class="forgot" id="forgot-link"><a onclick="showForgot()">Esqueci minha senha</a></div>
+        <button class="btn-submit" onclick="handleAuth()"><span id="btn-txt">ENTRAR</span></button>
+        <div class="divider"><span>OU</span></div>
+        <div class="social-btns">
+          <button class="btn-social" onclick="alert('Em breve!')">
+            <svg width="17" height="17" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20H24v8h11.3C33.6 32.6 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.1 6.5 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20c11 0 19.7-8 19.7-20 0-1.3-.1-2.7-.1-4z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.5 15.1 18.9 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.1 6.5 29.3 4 24 4c-7.7 0-14.4 4.4-17.7 10.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-1.9 13.5-5l-6.2-5.2C29.5 35.5 26.9 36 24 36c-5.1 0-9.5-3.4-11.2-8.1l-6.5 5C9.5 39.5 16.3 44 24 44z"/><path fill="#1976D2" d="M43.6 20H24v8h11.3c-.8 2.3-2.4 4.2-4.4 5.5l6.2 5.2C40.7 35.4 44 30.1 44 24c0-1.3-.1-2.7-.4-4z"/></svg>
+            Google
+          </button>
+          <button class="btn-social" onclick="alert('Em breve!')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.791-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+            Facebook
+          </button>
+        </div>
+      </div>
+      <div id="login-success" style="display:none;text-align:center;padding:20px 0">
+        <div style="font-size:3rem;animation:pop .4s cubic-bezier(.34,1.56,.64,1)">🐾</div>
+        <h3 style="font-family:Orbitron,sans-serif;font-size:.95rem;color:#fff;margin:12px 0 8px;letter-spacing:1px">BEM-VINDO DE VOLTA!</h3>
+        <p style="color:#99aacc;font-size:.88rem">Acessando seu painel...</p>
+      </div>
+      <div class="card-footer-txt" id="login-footer">
+        <span id="footer-txt">Ainda não tem conta?</span>
+        <a id="footer-lnk" onclick="switchTab('register')"> Cadastre-se grátis</a>
+      </div>
+      <div style="text-align:center;margin-top:16px"><button class="nav-link" onclick="goPage('home')" style="font-size:.78rem;color:#445070">← Voltar ao site</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: SOBRE
+══════════════════════════════════════════ -->
+
+<div class="page" id="page-sobre">
+  <section class="sobre-hero">
+    <div class="hero-grid"></div>
+    <div style="position:relative;z-index:2;text-align:center">
+      <div class="status-pill"><span class="pdot"></span>NOSSA HISTÓRIA</div>
+      <h1 style="font-family:Orbitron,sans-serif;font-weight:900;font-size:clamp(1.9rem,5vw,3.6rem);line-height:1.08;color:#fff;margin-bottom:16px">Cuidado veterinário<br><span class="gc">reinventado</span></h1>
+      <p style="font-size:1.05rem;color:#99aacc;max-width:540px;margin:0 auto;line-height:1.65;font-weight:500">Do convênio pet pioneiro à telemedicina com IA — a jornada do Stein Group em transformar a saúde animal no Brasil.</p>
+    </div>
+  </section>
+
+  <section class="sec sec-dark">
+    <div class="tl-wrap">
+      <div class="tl-item reveal">
+        <div class="tl-left"><div class="tl-year">2022</div></div>
+        <div class="tl-dot">🌱</div>
+        <div class="tl-right"><div class="tl-card"><div class="tag">// ORIGEM</div><h3>CULTIVAR ANIMAL HEALTH</h3><p>Tudo começou com a Cultivar — primeiro convênio de saúde pet do grupo. Operamos ouvindo tutores, coletando feedbacks reais e refinando a qualidade veterinária. Um período de muito aprendizado.</p></div></div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-left"><div class="tl-card"><div class="tag">// PAUSA E REINVENÇÃO</div><h3>TEMPO DE RECONSTRUÇÃO</h3><p>Pausamos as operações da Cultivar para replanejar e evoluir. Com o avanço da telemedicina pós-pandemia, enxergamos um caminho maior: construir um ecossistema veterinário completo.</p></div></div>
+        <div class="tl-dot">🚀</div>
+        <div class="tl-right"><div class="tl-year" style="color:var(--p)">2023</div></div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-left"><div class="tl-year">2024-25</div></div>
+        <div class="tl-dot">⚡</div>
+        <div class="tl-right"><div class="tl-card"><div class="tag">// DESENVOLVIMENTO</div><h3>CONSTRUINDO A VETRIXY</h3><p>Período de desenvolvimento intenso da plataforma de teleconsulta com IA, estruturação do Stein Group e preparação para um relançamento completo e unificado.</p></div></div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-left"><div class="tl-card"><div class="tag">// RELANÇAMENTO</div><h3>STEIN GROUP — ECOSSISTEMA COMPLETO</h3><p>Em 2026 relançamos tudo junto: Vetrixy, Cultivar Animal Health e Stein Supply unidos sob o Stein Group. Um ecossistema veterinário completo operando em sinergia.</p></div></div>
+        <div class="tl-dot">🏢</div>
+        <div class="tl-right"><div class="tl-year" style="color:var(--pk)">2026</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-mid" style="text-align:center">
+    <div class="sec-tag">// STEIN GROUP</div>
+    <h2 class="sec-title">Um <span class="gc">ecossistema</span> completo</h2>
+    <p style="color:#99aacc;margin-top:10px;max-width:520px;margin-left:auto;margin-right:auto;line-height:1.6;font-size:1rem">Três marcas. Uma missão: transformar o mercado veterinário.</p>
+    <div class="eco-grid">
+      <div class="eco-card reveal" style="border-color:rgba(0,207,255,.3);background:linear-gradient(135deg,rgba(0,207,255,.06),rgba(155,77,255,.06))">
+        <div class="eco-icon">💻</div><div class="eco-badge">TELEMEDICINA</div>
+        <h3>VETRIXY</h3><p>Atendimento veterinário online, 24h. Cuidado e orientação profissional para o seu pet.</p>
+      </div>
+      <div class="eco-card reveal">
+        <div class="eco-icon">🏥</div>
+        <div class="eco-badge" style="background:rgba(155,77,255,.1);border-color:rgba(155,77,255,.25);color:var(--p)">CONVÊNIO PET</div>
+        <h3>CULTIVAR ANIMAL HEALTH</h3><p>Planos acessíveis com cobertura veterinária ampla para cães, gatos e outros pets.</p>
+      </div>
+      <div class="eco-card reveal">
+        <div class="eco-icon">📦</div>
+        <div class="eco-badge" style="background:rgba(212,77,255,.1);border-color:rgba(212,77,255,.25);color:var(--pk)">DISTRIBUIÇÃO</div>
+        <h3>STEIN SUPPLY</h3><p>Distribuição de produtos veterinários e acessórios para animais de alta qualidade.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-dark" style="text-align:center">
+    <div class="sec-tag">// VALORES</div>
+    <h2 class="sec-title">O que nos <span class="gc">guia</span></h2>
+    <div class="values-grid">
+      <div class="val-card reveal"><div class="val-icon">❤️</div><h4>CUIDADO REAL</h4><p>O bem-estar do pet e do tutor é nossa prioridade acima de tudo.</p></div>
+      <div class="val-card reveal"><div class="val-icon">⚡</div><h4>VELOCIDADE</h4><p>A equipe recebe o aviso de novos atendimentos na fila.</p></div>
+      <div class="val-card reveal"><div class="val-icon">🔬</div><h4>INOVAÇÃO</h4><p>IA integrada para sempre oferecer o melhor atendimento veterinário.</p></div>
+      <div class="val-card reveal"><div class="val-icon">🔒</div><h4>CONFIANÇA</h4><p>Atendimento com médico-veterinário e plataforma segura.</p></div>
+      <div class="val-card reveal"><div class="val-icon">🌎</div><h4>ACESSO</h4><p>Democratizar a saúde veterinária de qualidade para todo o Brasil.</p></div>
+      <div class="val-card reveal"><div class="val-icon">🤝</div><h4>ECOSSISTEMA</h4><p>Tutores, veterinários e parceiros crescendo juntos no Stein Group.</p></div>
+    </div>
+  </section>
+
+  <section class="mission-sec">
+    <div class="sec-tag">// MISSÃO</div>
+    <blockquote>"Transformar o cuidado veterinário através da <span class="gc">tecnologia</span>, tornando o atendimento de qualidade <span class="gc">acessível</span> para todo tutor e seu pet — a qualquer hora, em qualquer lugar."</blockquote>
+    <button class="btn-primary" onclick="goPage('consulta')">⚡ INICIAR TRIAGEM — R$ 49,90</button>
+  </section>
+
+  <footer>
+    <div class="ft-logo"><img loading="lazy" decoding="async" src="assets/vetrixy-logo.png" alt="Vetrixy"><span class="ft-brand">VETRIXY</span></div>
+    <div class="ft-links">
+      <a href="/consulta-veterinaria-online/">Guia da teletriagem</a>
+      <a href='/feed'>Comunidade</a>
+      <a onclick="goPage('home')">Home</a>
+      <a onclick="goPage('consulta')">Iniciar triagem</a>
+      <a onclick="goPage('login')">Entrar</a>
+    <a href="https://instagram.com/vetrixyyy" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </div>
+    <div class="ft-legal">© 2026 Vetrixy · Stein Group · Todos os direitos reservados · vetrixy.com.br · Dr. Henrique Schuchter · Médico-veterinário · CRMV-MG 32634</div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: PAINEL
+══════════════════════════════════════════ -->
+
+<div class="page" id="page-painel">
+  <div class="painel-wrap">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo" onclick="goPage('home')">
+        <img src="assets/vetrixy-logo.png" alt="Vetrixy">
+        <span class="sidebar-brand">VETRIXY</span>
+      </div>
+      <div class="sidebar-user">
+        <div class="avatar" id="avatar-main" onclick="document.getElementById('av-input').click()">🐾<img id="av-img" src=""></div>
+        <input type="file" id="av-input" accept="image/*" style="display:none" onchange="loadAv(this)">
+        <div class="user-name" id="sb-name">João Silva</div>
+        <div class="user-email" id="sb-email">joao@email.com</div>
+      </div>
+      <nav class="nav-menu">
+        <div class="nav-item active" onclick="showSec('dashboard',this)"><span class="icon">🏠</span>Dashboard</div>
+        <div class="nav-item" onclick="showSec('consultas',this)"><span class="icon">📋</span>Consultas</div>
+        <div class="nav-item" onclick="showSec('pets',this)"><span class="icon">🐾</span>Meus Pets</div>
+        <div class="nav-sep"></div>
+        <div class="nav-item" onclick="showSec('perfil',this)"><span class="icon">👤</span>Meu Perfil</div>
+        <div class="nav-item" onclick="showSec('pagamentos',this)"><span class="icon">💳</span>Pagamentos</div>
+        <div class="nav-sep"></div>
+        <div class="nav-item" onclick="goPage('home')"><span class="icon">🌐</span>Ir ao site</div>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn-logout" onclick="goPage('login')">⏻ SAIR DA CONTA</button>
+      </div>
+    </aside>
+
+
+<div class="painel-main">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+      <span class="topbar-title" id="topbar-title">DASHBOARD</span>
+    </div>
+    <div class="topbar-right">
+      <div class="status-online"><span class="pdot"></span>ONLINE</div>
+      <div class="notif-btn">🔔<span class="notif-dot"></span></div>
+    </div>
+  </div>
+
+  <div class="p-content">
+
+    <div class="p-section active" id="ps-dashboard">
+      <div class="p-stats">
+        <div class="p-stat"><div class="p-stat-icon">📋</div><div class="p-stat-val">3</div><div class="p-stat-lbl">Consultas</div></div>
+        <div class="p-stat"><div class="p-stat-icon">🐾</div><div class="p-stat-val">2</div><div class="p-stat-lbl">Pets</div></div>
+        <div class="p-stat"><div class="p-stat-icon">📄</div><div class="p-stat-val">5</div><div class="p-stat-lbl">Documentos</div></div>
+        <div class="p-stat"><div class="p-stat-icon">⏱</div><div class="p-stat-val">Até 10 min</div><div class="p-stat-lbl">Espera média</div></div>
+      </div>
+      <div class="next-banner">
+        <div class="next-info"><div class="lbl">// PRÓXIMA CONSULTA</div><h3>Thor · Cão · Golden Retriever</h3><p>📅 Amanhã às 14:00 · 📹 Videochamada</p></div>
+        <button class="btn-sm" onclick="goPage('consulta')">+ NOVA CONSULTA</button>
+      </div>
+      <div class="sec-header"><div><div class="p-sec-tag">// RECENTES</div><div class="p-sec-title">Últimas consultas</div></div></div>
+      <div class="consult-list">
+        <div class="consult-card"><div class="consult-icon">🐶</div><div class="consult-info"><h4>THOR · ROTINA</h4><p>Dr. Carlos Mendes · Videochamada</p></div><div class="consult-meta"><div class="consult-date">15/04/2025</div><span class="badge badge-done">CONCLUÍDA</span></div></div>
+        <div class="consult-card"><div class="consult-icon">🐱</div><div class="consult-info"><h4>LUNA · DIGESTIVO</h4><p>Dra. Ana Sousa · Videochamada</p></div><div class="consult-meta"><div class="consult-date">02/04/2025</div><span class="badge badge-done">CONCLUÍDA</span></div></div>
+      </div>
+    </div>
+
+    <div class="p-section" id="ps-consultas">
+      <div class="sec-header"><div><div class="p-sec-tag">// HISTÓRICO</div><div class="p-sec-title">Minhas consultas</div></div><button class="btn-sm" onclick="goPage('consulta')">+ NOVA</button></div>
+      <div class="consult-list">
+        <div class="consult-card"><div class="consult-icon">🐶</div><div class="consult-info"><h4>THOR · ROTINA</h4><p>Dr. Carlos Mendes · Videochamada · Atendimento concluído</p></div><div class="consult-meta"><div class="consult-date">15/04/2025</div><span class="badge badge-done">CONCLUÍDA</span></div></div>
+        <div class="consult-card"><div class="consult-icon">🐱</div><div class="consult-info"><h4>LUNA · DIGESTIVO</h4><p>Dra. Ana Sousa · Videochamada · Atendimento concluído</p></div><div class="consult-meta"><div class="consult-date">02/04/2025</div><span class="badge badge-done">CONCLUÍDA</span></div></div>
+        <div class="consult-card"><div class="consult-icon">🐶</div><div class="consult-info"><h4>THOR · AGENDADA</h4><p>📅 Amanhã às 14:00 · Videochamada</p></div><div class="consult-meta"><div class="consult-date">Amanhã</div><span class="badge badge-pending">AGENDADA</span></div></div>
+      </div>
+    </div>
+
+    <div class="p-section" id="ps-pets">
+      <div class="sec-header"><div><div class="p-sec-tag">// FAMÍLIA</div><div class="p-sec-title">Meus pets</div></div></div>
+      <div class="pets-grid">
+        <div class="pet-card"><div class="pet-emoji">🐶</div><div class="pet-name">THOR</div><div class="pet-info">Cão · Golden Retriever<br>3 anos · 28kg</div></div>
+        <div class="pet-card"><div class="pet-emoji">🐱</div><div class="pet-name">LUNA</div><div class="pet-info">Gato · SRD<br>2 anos · 4kg</div></div>
+        <div class="pet-card add-pet" onclick="alert('Em breve!')"><div style="font-size:1.8rem;margin-bottom:7px">➕</div><div style="font-family:Orbitron,sans-serif;font-size:.62rem;letter-spacing:2px">ADICIONAR PET</div></div>
+      </div>
+    </div>
+
+    <div class="p-section" id="ps-perfil">
+      <div class="sec-header"><div><div class="p-sec-tag">// CONTA</div><div class="p-sec-title">Meu perfil</div></div><button class="btn-sm" onclick="savePerfil()">💾 SALVAR</button></div>
+      <div class="profile-grid">
+        <div class="profile-avatar-sec">
+          <div class="profile-avatar-big" id="pav">🐾<img id="pav-img" src=""></div>
+          <div class="profile-avatar-info"><h4>FOTO DE PERFIL</h4><p>JPG ou PNG · Máx 2MB</p><button class="btn-upload" onclick="document.getElementById('av-input').click()">📷 ALTERAR</button></div>
+        </div>
+        <div class="pf"><label>Nome completo</label><input type="text" id="pf-nome" value="João Silva"></div>
+        <div class="pf"><label>CPF</label><input type="text" id="pf-cpf" placeholder="000.000.000-00"></div>
+        <div class="pf"><label>E-mail</label><input type="email" id="pf-email" value="joao@email.com"></div>
+        <div class="pf"><label>WhatsApp</label><input type="text" id="pf-tel" placeholder="(11) 99999-9999"></div>
+        <div class="pf"><label>Cidade</label><input type="text" id="pf-cidade" placeholder="São Paulo"></div>
+        <div class="pf"><label>Data de nascimento</label><input type="date" id="pf-nasc"></div>
+        <div class="pf" style="grid-column:1/-1"><label>Nova senha</label><input type="password" id="pf-senha" placeholder="Deixe em branco para manter"></div>
+      </div>
+    </div>
+
+    <div class="p-section" id="ps-pagamentos">
+      <div class="sec-header"><div><div class="p-sec-tag">// FINANCEIRO</div><div class="p-sec-title">Pagamentos</div></div></div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:9px;overflow:hidden">
+        <table class="pay-table">
+          <thead><tr><th>Descrição</th><th>Data</th><th>Método</th><th>Valor</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Consulta · Thor · Rotina</td><td>15/04/2025</td><td>PIX</td><td class="pay-val">R$ 49,90</td><td><span class="badge badge-done">PAGO</span></td></tr>
+            <tr><td>Consulta · Luna · Digestivo</td><td>02/04/2025</td><td>Cartão</td><td class="pay-val">R$ 49,90</td><td><span class="badge badge-done">PAGO</span></td></tr>
+            <tr><td>Consulta · Thor · Agendada</td><td>Amanhã</td><td>—</td><td class="pay-val">R$ 49,90</td><td><span class="badge badge-pending">PENDENTE</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+  </div>
+</div>
+
+<!-- ══ SCRIPTS ══ -->
+
+<script>
+const WA = 'https://wa.me/5532999413473';
+const WA_NUM = '5532999413473';
+const GOOGLE_ADS_WHATSAPP_CONVERSION = 'AW-17835583098/6kFQCL7w7t8cEPrM1bhC';
+
+function reportWhatsAppConversion() {
+  if (typeof gtag !== 'function') return;
+  gtag('event', 'conversion', {
+    send_to: GOOGLE_ADS_WHATSAPP_CONVERSION,
+    event_callback: function () {},
+    event_timeout: 1000
+  });
+}
+
+function isWhatsAppUrl(url) {
+  try {
+    const hostname = new URL(url, window.location.href).hostname.toLowerCase();
+    return hostname === 'wa.me' || hostname === 'api.whatsapp.com';
+  } catch (_) {
+    return false;
+  }
+}
+
+document.addEventListener('click', function (event) {
+  const link = event.target.closest('a[href]');
+  if (link && isWhatsAppUrl(link.href)) reportWhatsAppConversion();
+}, true);
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>'"]/g, char => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'
+  })[char]);
+}
+
+// ── PAGE NAVIGATION ──
+function goPage(name) {
+  if(name === 'painel') { window.location.href = 'dashboard.html'; return; }
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  // init page specifics
+  if(name==='consulta') initConsulta();
+}
+
+// ── FAQ ──
+function faq(btn){
+  const open=btn.classList.contains('open');
+  document.querySelectorAll('.faq-q').forEach(b=>b.classList.remove('open'));
+  document.querySelectorAll('.faq-a').forEach(a=>a.classList.remove('open'));
+  if(!open){btn.classList.add('open');btn.nextElementSibling.classList.add('open')}
+}
+
+// ── CHAT BOT ──
+const SYSTEM='Você é a Vex, assistente IA da Vetrixy. Ajude com dúvidas sobre a plataforma e faça triagem de sintomas de pets. Respostas curtas e empáticas. Explique o fluxo de teletriagem. Valor de R$49,90 pago antecipadamente pelo Asaas.';
+let history=[], typing=false;
+function vexStart(){
+  document.getElementById('chat-box').classList.remove('open');
+  const already=document.getElementById('page-consulta').classList.contains('active');
+  if(!already) goPage('consulta');
+  const active=[1,2,3,4].map(i=>document.getElementById('step'+i)).find(el=>el&&getComputedStyle(el).display!=='none');
+  if(active) active.scrollIntoView({block:'start',behavior:'smooth'});
+}
+function toggleChat(){
+  const box=document.getElementById('chat-box');
+  box.classList.toggle('open');
+  document.querySelector('.chat-notif').style.display='none';
+  if(box.classList.contains('open')&&document.getElementById('chat-msgs').childElementCount===0)
+    setTimeout(()=>addMsg('bot','Olá! Sou a **Vex**, assistente virtual da Vetrixy. 💜\nPosso ajudar com valores, o formulário e como falar com a equipe. Como posso ajudar?'),300);
+}
+function addMsg(role,text){
+  const msgs=document.getElementById('chat-msgs');
+  const d=document.createElement('div');
+  d.className='msg msg-'+role;
+  d.innerHTML=escapeHtml(text).replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
+  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+}
+function localAssistantReply(text){
+  const q=text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  if(/falta de ar|dificuldade (?:de|para) respirar|nao respira|convuls|desmai|inconscien|sangramento intenso|atropel|emergencia/.test(q)) return 'Se houver esses sinais, procure atendimento veterinário presencial de emergência imediatamente. Não espere a resposta online.';
+  if(/erro|trav|nao consigo|nao funciona|nao abre|falha|problema|bug/.test(q)) return 'Sinto muito por isso. Em qual etapa ocorreu o problema? Você pode continuar com os dados que já informou ou tocar em **FALAR COM A EQUIPE** abaixo para receber ajuda pelo WhatsApp.';
+  if(/^(oi|ola|bom dia|boa tarde|boa noite|e ai|tudo bem)[!.?\s]*$/.test(q)) return 'Olá! 💜 Como posso ajudar? Você quer iniciar um atendimento ou está com alguma dúvida sobre a plataforma?';
+  if(/nome|sobrenome|cpf|email|e-mail|formulario|preench/.test(q)) return 'No formulário, informe nome e sobrenome, WhatsApp com DDD, CPF válido e e-mail. A descrição do que está acontecendo com seu pet é opcional. Se precisar de ajuda, fale com nossa equipe.';
+  if(/preco|valor|quanto|pagamento|pix|cartao|custa/.test(q)) return 'A teletriagem custa **R$ 49,90**. O pagamento é feito pela plataforma Asaas e a busca pelo veterinário começa após a confirmação.';
+  if(/estorno|reembol|devolu/.test(q)) return 'Se nenhum veterinário assumir a solicitação em até 10 minutos após a confirmação do pagamento, a Vetrixy solicita o estorno integral. Para acompanhar, fale com a equipe.';
+  if(/horario|24h|dispon|demora|tempo|fila/.test(q)) return 'Após o pagamento confirmado, buscamos um veterinário disponível por até 10 minutos. Você acompanha pelo site. A disponibilidade pode variar.';
+  if(/iniciar|triagem|atendimento|consult|agendar/.test(q)) return 'Toque em **INICIAR TRIAGEM** abaixo. Você poderá preencher ou continuar seus dados e solicitar a avaliação por um médico-veterinário.';
+  if(/cao|gato|ave|coelho|roedor|especie|exotic|silvestre/.test(q)) return 'Atendemos cães, gatos, aves, coelhos, roedores e animais exóticos, conforme a disponibilidade do profissional adequado.';
+  if(/co[cç]|ouvido|vomit|diarre|dor|doente|mal|sintoma|ferida|febre/.test(q)) return 'Entendo sua preocupação com seu pet. O atendimento veterinário pode orientar os próximos passos. Toque em **INICIAR TRIAGEM** ou fale com nossa equipe. Se houver sinais graves, procure atendimento presencial imediatamente.';
+  if(/obrigad|valeu/.test(q)) return 'Imagina! 💜 Se precisar, nossa equipe está no WhatsApp.';
+  return 'Quero te ajudar da melhor forma. Para essa dúvida, fale diretamente com nossa equipe pelo WhatsApp no botão abaixo. Se quiser solicitar atendimento, toque em **INICIAR TRIAGEM**.';
+}
+async function sendMsg(){
+  if(typing)return;
+  const inp=document.getElementById('chat-input');
+  const txt=inp.value.trim();if(!txt)return;
+  inp.value='';inp.disabled=true;
+  document.querySelector('#chat-input-area button').disabled=true;
+  addMsg('user',txt);history.push({role:'user',content:txt});
+  typing=true;
+  const t=document.createElement('div');t.className='msg-typing';t.id='typing';t.textContent='⚡ Vex digitando...';
+  document.getElementById('chat-msgs').appendChild(t);document.getElementById('chat-msgs').scrollTop=9999;
+  await new Promise(resolve=>setTimeout(resolve,450));
+  document.getElementById('typing')?.remove();
+  const reply=localAssistantReply(txt);
+  history.push({role:'assistant',content:reply});addMsg('bot',reply);
+  typing=false;inp.disabled=false;document.querySelector('#chat-input-area button').disabled=false;inp.focus();
+}
+
+// ── CONSULTA FORM ──
+const state={species:'',date:'',time:''};
+let consulInited=false;
+function initConsulta(){
+  if(consulInited)return;consulInited=true;
+  // dates
+  const row=document.getElementById('date-row');
+  const days=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  for(let i=0;i<7;i++){
+    const d=new Date();d.setDate(d.getDate()+i);
+    const btn=document.createElement('div');btn.className='date-btn'+(i===0?' selected':'');
+    btn.innerHTML=`<div class="date-day">${days[d.getDay()]}</div><div class="date-num">${d.getDate()}</div>`;
+    btn.dataset.date=d.toLocaleDateString('pt-BR');
+    if(i===0)state.date=btn.dataset.date;
+    btn.onclick=function(){document.querySelectorAll('.date-btn').forEach(b=>b.classList.remove('selected'));this.classList.add('selected');state.date=this.dataset.date;};
+    row.appendChild(btn);
+  }
+  // slots
+  const grid=document.getElementById('slots-grid');
+  ['07:00','08:00','09:00','10:00','11:00','13:00','14:00','15:00','16:00','17:00','19:00','20:00'].forEach((t,i)=>{
+    const btn=document.createElement('div');btn.className='slot'+([2,5,9].includes(i)?' unavailable':'');
+    btn.textContent=t;
+    btn.onclick=function(){document.querySelectorAll('.slot:not(.unavailable)').forEach(b=>b.classList.remove('selected'));this.classList.add('selected');state.time=this.textContent;};
+    grid.appendChild(btn);
+  });
+  // masks
+  document.getElementById('t-tel').addEventListener('input',function(){let v=this.value.replace(/\D/g,'');v=v.replace(/(\d{2})(\d)/,'($1) $2');v=v.replace(/(\d{5})(\d)/,'$1-$2');this.value=v;});
+}
+const consultFlow = 'agora';
+
+function selSp(el,name){document.querySelectorAll('.species-btn').forEach(b=>b.classList.remove('selected'));el.classList.add('selected');state.species=name;}
+function goStep(n){
+  if(n===3&&consultFlow==='agora')n=4;
+  if(n===2){const nm=document.getElementById('t-nome').value.trim();const tel=document.getElementById('t-tel').value.trim();if(!nm||!tel){alert('Preencha nome e WhatsApp.');return;}}
+  if(n===4){document.getElementById('s-tutor').textContent=document.getElementById('t-nome').value||'—';document.getElementById('s-pet').textContent=document.getElementById('p-nome').value||'—';document.getElementById('s-esp').textContent=state.species||'—';const m=document.getElementById('p-sint').value;document.getElementById('s-mot').textContent=m?m.substring(0,50)+'…':'—';document.getElementById('s-hor').textContent=consultFlow==='agora'?'Teletriagem — busca por veterinário':((state.date&&state.time)?state.date+' às '+state.time:'—');}
+  [1,2,3,4].forEach(i=>document.getElementById('step'+i).style.display='none');
+  document.getElementById('step'+n).style.display='block';
+  ['tab1','tab2','tab3','tab4'].forEach((id,i)=>{const tab=document.getElementById(id);tab.className='step-tab';if(i+1<n)tab.classList.add('done');else if(i+1===n)tab.classList.add('active');});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function confirmConsulta(){
+  const notice = document.getElementById('checkout-availability');
+  notice.hidden = false;
+}
+
+// ── LOGIN ──
+const SUPABASE_URL = 'https://qksbutbdrkghpoupkgyl.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_XCFw1UlTl169hvzTF44SFA_sK-tuLvZ';
+const authClient = window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+let recoveryHandled=false;
+async function handlePasswordRecovery(){
+  if(recoveryHandled)return;
+  recoveryHandled=true;
+  const nova=window.prompt('Crie sua nova senha da Vetrixy (mínimo de 6 caracteres):');
+  if(!nova||nova.length<6){
+    recoveryHandled=false;
+    alert('A senha precisa ter pelo menos 6 caracteres. Abra novamente o link recebido por e-mail.');
+    return;
+  }
+  const {error}=await authClient.auth.updateUser({password:nova});
+  if(error){
+    recoveryHandled=false;
+    alert('Não foi possível atualizar a senha. Solicite um novo link em “Esqueci minha senha”.');
+    return;
+  }
+  alert('✅ Senha atualizada! Agora você já pode entrar.');
+  await authClient.auth.signOut();
+  history.replaceState({},document.title,window.location.pathname);
+  goPage('login');
+}
+if(authClient)authClient.auth.onAuthStateChange((event)=>{
+  if(event==='PASSWORD_RECOVERY')setTimeout(handlePasswordRecovery,0);
+});
+let curTab='login';
+function switchTab(tab){
+  curTab=tab;document.getElementById('err-msg').classList.remove('show');
+  const isLogin=tab==='login';
+  document.getElementById('tab-login').className='auth-tab'+(isLogin?' active':'');
+  document.getElementById('tab-register').className='auth-tab'+(!isLogin?' active':'');
+  document.getElementById('reg-fields').style.display=isLogin?'none':'block';
+  document.getElementById('field-s2').style.display=isLogin?'none':'block';
+  document.getElementById('forgot-link').style.display=isLogin?'block':'none';
+  document.getElementById('btn-txt').textContent=isLogin?'ENTRAR':'CRIAR CONTA';
+  document.getElementById('footer-txt').textContent=isLogin?'Ainda não tem conta?':'Já tem conta?';
+  document.getElementById('footer-lnk').textContent=isLogin?' Cadastre-se grátis':' Fazer login';
+  document.getElementById('footer-lnk').onclick=()=>switchTab(isLogin?'register':'login');
+}
+function togglePass(){const i=document.getElementById('auth-senha');i.type=i.type==='password'?'text':'password';}
+function showErr(m){const e=document.getElementById('err-msg');e.textContent=m;e.classList.add('show');}
+function friendlyAuthError(message){
+  const m=(message||'').toLowerCase();
+  if(m.includes('invalid login credentials')) return 'E-mail ou senha incorretos.';
+  if(m.includes('email not confirmed')) return 'Confirme seu e-mail antes de entrar.';
+  if(m.includes('user already registered')) return 'Este e-mail já possui cadastro.';
+  if(m.includes('password')) return 'Verifique a senha e tente novamente.';
+  return 'Não foi possível entrar agora. Tente novamente em instantes.';
+}
+async function handleAuth(){
+  if(!authClient){showErr('Falha ao carregar o acesso seguro. Atualize a página e tente novamente.');return;}
+  const email=document.getElementById('auth-email').value.trim();
+  const senha=document.getElementById('auth-senha').value;
+  document.getElementById('err-msg').classList.remove('show');
+  if(!email||!senha){showErr('Preencha e-mail e senha.');return;}
+  if(!email.includes('@')){showErr('E-mail inválido.');return;}
+  if(curTab==='register'){const nome=document.getElementById('reg-nome').value.trim();const s2=document.getElementById('auth-s2').value;if(!nome){showErr('Informe seu nome.');return;}if(senha.length<6){showErr('Senha mínimo 6 caracteres.');return;}if(senha!==s2){showErr('Senhas não coincidem.');return;}}
+  const btn=document.getElementById('btn-txt');
+  const button=btn.parentElement;
+  const originalText=curTab==='login'?'ENTRAR':'CRIAR CONTA';
+  btn.textContent='⏳ AGUARDE...';button.disabled=true;
+  try{
+    let result;
+    if(curTab==='register'){
+      const nome=document.getElementById('reg-nome').value.trim();
+      result=await authClient.auth.signUp({email,password:senha,options:{data:{nome}}});
+    }else{
+      result=await authClient.auth.signInWithPassword({email,password:senha});
+    }
+    if(result.error) throw result.error;
+    if(curTab==='register' && !result.data.session){
+      const el=document.getElementById('err-msg');
+      el.textContent='✅ Cadastro criado. Confirme o e-mail recebido antes de entrar.';
+      el.style.background='rgba(0,207,255,.08)';el.style.color='#00cfff';el.style.borderColor='rgba(0,207,255,.3)';el.classList.add('show');
+      btn.textContent=originalText;button.disabled=false;
+      return;
+    }
+    document.getElementById('auth-form').style.display='none';
+    document.querySelector('.auth-tabs').style.display='none';
+    document.querySelector('.status-pill').style.display='none';
+    document.getElementById('login-footer').style.display='none';
+    document.getElementById('login-success').style.display='block';
+    if(curTab==='register'){
+      const nome=document.getElementById('reg-nome').value;
+      document.getElementById('sb-name').textContent=nome;
+    }
+    setTimeout(()=>window.location.href='dashboard.html',700);
+  }catch(error){
+    showErr(friendlyAuthError(error.message));
+    btn.textContent=originalText;button.disabled=false;
+  }
+}
+async function showForgot(){
+  if(!authClient){showErr('Falha ao carregar o acesso seguro. Atualize a página e tente novamente.');return;}
+  const e=document.getElementById('auth-email').value.trim();
+  if(!e){showErr('Informe seu e-mail primeiro.');return;}
+  const {error}=await authClient.auth.resetPasswordForEmail(e,{redirectTo:window.location.origin+'/?recovery=1'});
+  if(error){showErr(friendlyAuthError(error.message));return;}
+  const el=document.getElementById('err-msg');el.textContent='✅ Link enviado para '+e;el.style.background='rgba(0,207,255,.08)';el.style.color='#00cfff';el.style.borderColor='rgba(0,207,255,.3)';el.classList.add('show');
+}
+
+// ── PAINEL ──
+function showSec(name,el){
+  document.querySelectorAll('.p-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('ps-'+name).classList.add('active');
+  if(el)el.classList.add('active');
+  const titles={dashboard:'DASHBOARD',consultas:'CONSULTAS',pets:'MEUS PETS',perfil:'MEU PERFIL',pagamentos:'PAGAMENTOS'};
+  document.getElementById('topbar-title').textContent=titles[name]||name.toUpperCase();
+  if(window.innerWidth<=768)document.getElementById('sidebar').classList.remove('open');
+}
+function loadAv(input){const file=input.files[0];if(!file)return;const r=new FileReader();r.onload=e=>{const src=e.target.result;['av-img','pav-img'].forEach(id=>{const img=document.getElementById(id);img.src=src;img.style.display='block';});document.getElementById('avatar-main').innerHTML='<img id="av-img" src="'+src+'" style="width:100%;height:100%;object-fit:cover">';};r.readAsDataURL(file);}
+function savePerfil(){const nome=document.getElementById('pf-nome').value;const email=document.getElementById('pf-email').value;document.getElementById('sb-name').textContent=nome;document.getElementById('sb-email').textContent=email;alert('✅ Perfil salvo!');}
+
+// ── REVEAL ON SCROLL ──
+const revObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
+
+// Observe new reveals when page changes (sobre)
+document.querySelectorAll('.page').forEach(pg=>{new MutationObserver(()=>{pg.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));}).observe(pg,{attributes:true,attributeFilter:['class']});});
+</script>
+
+<script src="checkout-config.js"></script>
+<script src="termo-teletriagem.js"></script>
+<script src="atendimento-config.js"></script>
+<script src="nexus-checkout.js" defer></script>
+<script src="retomada.js" defer></script>
+<script src="nexus-atendimento.js?v=2412hotfix" defer></script>
+<script src="vetrixy-routes.js" defer></script>
+</body>
+</html>
